@@ -1,0 +1,6 @@
+# Зависимости для студентов (pip install -r requirements.txt).
+# Задача 2: закрепить точные версии (==) и сверить их с pyproject.toml.
+mujoco
+numpy
+matplotlib
+jupyter
