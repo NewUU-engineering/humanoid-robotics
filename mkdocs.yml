@@ -165,6 +165,7 @@ exclude_docs: |
   /HYPOTHESIS.md
   /ORIGIN.md
   /factory/
+  /lesson-template.md
 
 validation:
   omitted_files: warn

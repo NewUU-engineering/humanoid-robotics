@@ -6,11 +6,17 @@ can handle the entry test below, you know enough to start.
 ## What you need to know
 
 - Python: functions, lists and dictionaries, loops, installing packages with `pip`.
+- Python: you can read code with classes and access object attributes (`model.nq`). You do not
+  need to write your own classes.
+- NumPy: you do not have to know arrays, but they are everywhere in the course. If you can
+  create an array and add two arrays, that is enough; the lessons explain the rest.
+- Terminal: change a folder, run a Python script, create a virtual environment.
 - Maths and mechanics are optional: lesson 2 gives you the minimum.
 
 ## Your computer
 
-- Windows, macOS or Linux.
+- Windows 10 or 11, macOS or Linux: any version that still gets updates will do.
+- Any modern processor; it also runs on a laptop without a separate graphics card.
 - No NVIDIA graphics card needed, everything runs on the CPU.
 - Internet access to install the packages and the robot model.
 
@@ -19,7 +25,7 @@ real installations.
 
 ## Entry test
 
-Answer the questions yourself, then open the answer. If more than two were hard, brush up on
+Answer the questions yourself, then open the answer. If more than two of the eight were hard, brush up on
 Python basics first.
 
 1. What does this code print?
@@ -76,3 +82,24 @@ Python basics first.
     ??? note "Answer"
 
         `0`, `3`, `6`, `9`, each on its own line.
+
+7. What does this code print?
+
+    ```python
+    import numpy as np
+
+    a = np.array([1.0, 2.0, 3.0])
+    b = np.array([10.0, 20.0, 30.0])
+    print(a + b, a[1])
+    ```
+
+    ??? note "Answer"
+
+        `[11. 22. 33.] 2.0`: arrays add element by element, and indices start at zero.
+
+8. The object `robot` has an attribute `joints`, which is a number. How do you print it?
+
+    ??? note "Answer"
+
+        `print(robot.joints)`. An attribute is read with a dot and no parentheses: parentheses
+        are for methods.
