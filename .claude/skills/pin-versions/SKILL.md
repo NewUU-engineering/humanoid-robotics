@@ -6,7 +6,7 @@ description: "Закрепляет или обновляет версии mujoco
 ### Где записаны версии
 - `pyproject.toml`, `[project].dependencies` — для разработки через uv.
 - `requirements.txt` — для студентов через pip. Версии совпадают с pyproject.toml.
-- Коммит Menagerie указан в `lessons/00-setup/README.md` и в `docs/teacher.md`.
+- Коммит Menagerie указан в тексте занятия 0 (`docs/lessons/00-setup.md` и `docs/lessons/00-setup.en.md`). `docs/teacher.md` ссылается на него.
 
 ### Шаги
 1. Выбрать версии, которые реально установлены и проверены: `uv pip list`. Номера версий не брать по памяти.
