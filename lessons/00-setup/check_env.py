@@ -13,7 +13,7 @@ def main() -> int:
     try:
         import mujoco
     except ImportError:
-        print("Пакет mujoco не установлен. См. раздел установки в README занятия.")
+        print("Пакет mujoco не установлен. См. занятие 0 на сайте курса: там установка для Windows, macOS и Linux.")
         return 1
 
     from g1course.model import default_model_path, load_model

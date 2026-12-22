@@ -5,43 +5,32 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LESSONS = ROOT / "lessons"
-REQUIRED_SECTIONS = [
-    "## Цели",
-    "## Материал",
-    "## Практика",
-    "## Задание",
-    "## Критерии оценки",
-    "## Время",
+# Код для студентов и преподавателя. Тексты занятий лежат в docs/lessons/,
+# их проверяет tools/check_course.py.
+CODE_FILES = [
+    "lessons/00-setup/check_env.py",
+    "lessons/03-pd-control/assignment.py",
+    "src/g1course/model.py",
+    "tools/grade.py",
 ]
+SITE_PAGES = ["index.md", "syllabus.md", "grading.md", "prerequisites.md", "teacher.md"]
 
 
-def lesson_dirs():
-    return sorted(
-        p for p in LESSONS.iterdir()
-        if p.is_dir() and not p.name.startswith((".", "_"))
+@pytest.mark.parametrize("path", CODE_FILES)
+def test_code_file_exists(path):
+    assert (ROOT / path).is_file(), f"нет {path}"
+
+
+def test_site_config_exists():
+    assert (ROOT / "mkdocs.yml").is_file(), "нет mkdocs.yml: сайт курса не соберётся"
+
+
+@pytest.mark.parametrize("page", SITE_PAGES)
+def test_site_page_is_in_nav(page):
+    assert (ROOT / "docs" / page).is_file(), f"нет docs/{page}"
+    assert f": {page}" in (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), (
+        f"docs/{page} нет в nav в mkdocs.yml"
     )
-
-
-def test_first_and_final_lessons_exist():
-    names = [p.name for p in lesson_dirs()]
-    assert "00-setup" in names
-    assert "final" in names
-
-
-@pytest.mark.parametrize("lesson", lesson_dirs(), ids=lambda p: p.name)
-def test_lesson_readme_has_required_sections(lesson):
-    readme = lesson / "README.md"
-    assert readme.exists(), f"нет {readme}"
-    text = readme.read_text(encoding="utf-8")
-    missing = [s for s in REQUIRED_SECTIONS if s not in text]
-    assert not missing, f"{lesson.name}: нет разделов {missing}"
-
-
-def test_syllabus_lists_every_lesson():
-    text = (ROOT / "docs" / "syllabus.md").read_text(encoding="utf-8")
-    for lesson in lesson_dirs():
-        assert lesson.name in text, f"{lesson.name} нет в docs/syllabus.md"
 
 
 def test_default_model_path_points_to_xml(monkeypatch):

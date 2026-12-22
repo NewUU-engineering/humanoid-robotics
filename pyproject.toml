@@ -16,8 +16,9 @@ dev = [
     "pytest",
     "jupyter",
     "nbconvert",
-    # Сайт курса, задача 12
-    "mkdocs",
+    # Сайт курса на шаблоне NewUU, версии как в requirements.txt
+    "mkdocs-material~=9.7",
+    "mkdocs-static-i18n[material]~=1.3",
 ]
 
 [build-system]

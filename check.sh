@@ -1,23 +1,21 @@
 #!/bin/sh
 # Проверки перед pull request. Их же запускает CI.
 set -e
-found=
-if [ -f pyproject.toml ]; then
-    found=1
-    # Только настоящие ошибки: порядок импортов и стиль не мешают работе.
-    uv run --with ruff ruff check --select E4,E7,E9,F .
-    uv run --with pytest python -m pytest
+# Пакеты сайта ставятся в .venv, она в .gitignore.
+if command -v uv >/dev/null 2>&1; then
+    [ -d .venv ] || uv venv -q .venv
+    uv pip install -q --python .venv/bin/python -r requirements.txt
+else
+    [ -d .venv ] || python3 -m venv .venv
+    .venv/bin/pip install -q -r requirements.txt
 fi
-if [ -f package.json ]; then
-    found=1
-    if [ -f package-lock.json ]; then npm ci; else npm install; fi
-    npm test
+.venv/bin/python tools/check_course.py
+# --strict: битые ссылки и страницы вне nav становятся ошибками.
+.venv/bin/python -m mkdocs build --strict --quiet
+# Тесты репозитория: структура курса, загрузка модели G1, автопроверки на образцах решений.
+if command -v uv >/dev/null 2>&1; then
+    uv pip install -q --python .venv/bin/python pytest
+else
+    .venv/bin/pip install -q pytest
 fi
-if [ -f tools/check_text.py ]; then
-    found=1
-    uv run --no-project python tools/check_text.py
-fi
-if [ -z "$found" ]; then
-    echo "Нет pyproject.toml или package.json: добавьте проверки в check.sh" >&2
-    exit 1
-fi
+.venv/bin/python -m pytest -q

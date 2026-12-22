@@ -11,3 +11,6 @@ node_modules/
 dist/
 build/
 .claude/settings.local.json
+site/
+.cache/
+.DS_Store
