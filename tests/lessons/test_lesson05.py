@@ -38,7 +38,7 @@ CASES = {
 
 
 def load_solution():
-    path = os.environ.get("STUDENT_SOLUTION") or ROOT / "solutions" / "lesson05" / "assignment.py"
+    path = os.environ.get("STUDENT_SOLUTION") or Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson05" / "assignment.py"
     spec = importlib.util.spec_from_file_location("lesson05_solution", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

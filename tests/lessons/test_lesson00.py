@@ -53,13 +53,13 @@ def test_real_g1_counts_match_sample_report():
         pytest.skip("G1 не скачана: python lessons/00-setup/fetch_model.py")
     result = run(path)
     assert result.returncode == 0, result.stdout + result.stderr
-    sample = (ROOT / "solutions" / "lesson00" / "report.txt").read_text(encoding="utf-8")
+    sample = (Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson00" / "report.txt").read_text(encoding="utf-8")
     for line in sample.splitlines():
         if line.startswith(("MuJoCo:", "NumPy:", "Суставов", "Приводов")):
             assert line in result.stdout
 
 
 def test_sample_report_matches_script_output_format():
-    sample = (ROOT / "solutions" / "lesson00" / "report.txt").read_text(encoding="utf-8")
+    sample = (Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson00" / "report.txt").read_text(encoding="utf-8")
     for key in ("Python:", "MuJoCo:", "Суставов (njnt):", "Приводов (nu):", "Окружение готово."):
         assert key in sample

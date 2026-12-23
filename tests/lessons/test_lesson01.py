@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "solutions" / "lesson01" / "table.md"
+SAMPLE = Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson01" / "table.md"
 RANGE_TOL = 0.01  # рад: в таблице два знака после запятой, округление даёт до 0.005
 FORCE_TOL = 0.5  # Н·м: в модели пределы целые
 LIMBS = {"leg": ("hip", "knee", "ankle"), "arm": ("shoulder", "elbow", "wrist")}

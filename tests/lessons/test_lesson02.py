@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "solutions" / "lesson02" / "assignment.py"
+SAMPLE = Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson02" / "assignment.py"
 # Допуск на числа: решения считают в double, ошибки округления ~1e-15; 1e-6 м — запас на запись ответа.
 TOL = 1e-6
 

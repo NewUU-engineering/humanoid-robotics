@@ -7,8 +7,12 @@ assignments and how to update package versions without breaking the course for s
 
 - Lesson texts: `docs/lessons/` in the course repository, the lessons section on the site.
 - Notebooks and code templates for students: `lessons/`.
-- Sample solutions: `solutions/`. They are not published on the site; don't show them to
-  students before grading.
+- Sample solutions: `solutions/`, kept apart from the student materials. They are not published
+  on the site; don't show them to students before grading. The course author decided to keep
+  them in a separate private repository: clone it next to this one and set the path in
+  `SOLUTIONS_DIR` (with `lesson00`, `lesson01`, ... inside, as in `solutions/`). Both `grade.py`
+  and `uv run pytest` then read the samples from there. While the samples stay in `solutions/`,
+  the course repository must remain private.
 - Autograder tests: `tests/lessons/test_lessonNN.py`, where `NN` is the two-digit lesson number.
 
 ## How to check assignments
