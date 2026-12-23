@@ -36,8 +36,8 @@ The final project checks outcomes 3–6 together.
 
 ## How long it takes
 
-The course is designed for one semester: about 12 weeks at 3–4 hours a week, roughly 43 hours
-in total. If you work more intensively, you can finish in 8 weeks (5–6 hours a week). This is
+The course is designed for one semester: about 9 weeks at 4–5 hours a week, roughly 41 hours
+in total. If you prefer a slower pace, you have up to 15 weeks (a semester). This is
 our estimate and we will refine it after the pilot group. Each lesson says at the start how
 long each part takes.
 
@@ -51,7 +51,7 @@ long each part takes.
 | 5 | ≈ 4 h |
 | 6 | ≈ 4 h |
 | 7 | ≈ 3 h |
-| Final project | ≈ 12 h |
+| Final project | ≈ 10 h |
 
 ## Out of scope
 

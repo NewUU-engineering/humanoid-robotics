@@ -37,8 +37,9 @@ The course is passed if both conditions hold:
 
 ## Submitting and resubmitting
 
-- You submit an assignment as a pull request with your solution. The autotests run on the
-  pull request automatically and you see the result at once.
+- You submit an assignment as a pull request with your solution to a separate repository for
+  student answers (not to the course materials repository). The instructor tells you its
+  address. The autotests run on the pull request automatically and you see the result at once.
 - You can submit labs at any time until the end of the course. There are no hard deadlines per
   lesson.
 - You can resubmit each assignment 2 times after the first attempt. The best result counts.
@@ -63,9 +64,8 @@ of poses without falling.
 
 The course is a prerequisite for the lab's projects. You are admitted to a project if:
 
-1. the course is passed (at least 70 points and the mandatory assignments done);
-2. you scored at least 18 points out of 30 for the final project.
+1. the course is passed: at least 70 points out of 100 and the mandatory assignments done;
+2. you passed an interview with the head of the lab, Alexander Kapitonov.
 
-A lab staff member responsible for project recruitment decides on admission. They look at the
-points and at the final project. If the points are enough but questions remain, they may invite
-you for a short talk.
+The final project is not required for admission, but its points help you reach 70. Alexander
+Kapitonov decides on admission after the interview.
