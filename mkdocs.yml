@@ -175,6 +175,7 @@ validation:
 
 nav:
   - "Главная": index.md
+  - "Результаты обучения": course.md
   - "Программа курса": syllabus.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
