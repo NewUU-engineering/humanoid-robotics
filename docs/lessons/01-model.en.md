@@ -135,8 +135,8 @@ Submit:
 Check the table before submitting with `python tools/grade.py 1 table.md` (the script is in the repository, folder `tools/`).
 What you should get: `passed` at the end (`skipped` means the model is not downloaded: run `python lessons/00-setup/fetch_model.py` first). If the test fails, it says which row is wrong.
 
-Grading criteria (the assignment is worth 8 points per [grading](../grading.md); the split inside the assignment is
-proposed by the material author and awaits confirmation):
+Grading criteria (the assignment is worth 8 points per [grading](../grading.md); the split inside the assignment was
+approved by the course author):
 
 | What we check | Full score | Partial score |
 |---|---|---|
