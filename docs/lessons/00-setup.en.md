@@ -39,7 +39,7 @@ behave the same for everyone, we fix the tool versions in `requirements.txt`.
 A **virtual environment** is a separate `.venv` folder with its own copy of Python and packages. Course packages go there and
 don't interfere with your other projects. The **viewer** is the MuJoCo window where you can rotate the camera and look at the robot.
 **MuJoCo Menagerie** is a collection of ready-made robot models; `unitree_g1` lives in it. The model is not part of the course
-repository: you download it separately into `third_party/`.
+repository: you download it separately into `third_party/`. The model version is pinned in `fetch_model.py`, so every student gets the same G1.
 
 You will need:
 
@@ -100,11 +100,11 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
 ### The G1 model
 
-5. Download Menagerie into `third_party/`: `git clone --depth 1 https://github.com/google-deepmind/mujoco_menagerie.git third_party/mujoco_menagerie`.
+5. Download the G1 model: `python lessons/00-setup/fetch_model.py`. The script takes the `unitree_g1` folder from Menagerie at a pinned commit (about 40 MB) and puts it into `third_party/`.
    You should get: the file `third_party/mujoco_menagerie/unitree_g1/scene.xml` exists.
    If the repository is elsewhere, set the path in `G1_MODEL_PATH` (Windows PowerShell: `$env:G1_MODEL_PATH="C:\path\scene.xml"`, macOS and Linux: `export G1_MODEL_PATH=/path/scene.xml`).
 6. Run the check: `python lessons/00-setup/check_env.py`.
-   You should get: the last line `Окружение готово.` (the script prints in Russian: "Environment ready."), above it MuJoCo version `4.2.0` and a line `Суставов (njnt): ...` with a number. The script reads the model and shows how many joints (`njnt`) and actuators (`nu`) it has.
+   You should get: the last line `Окружение готово.` (the script prints in Russian: "Environment ready."), above it MuJoCo version `4.2.0` and the lines `Суставов (njnt): 30` and `Приводов (nu): 29`. The script reads the model and shows how many joints (`njnt`) and actuators (`nu`) it has. If your numbers differ, your model version is different: run `fetch_model.py` again.
 7. Open the viewer. Windows and Linux: `python lessons/00-setup/view_g1.py`. macOS: `mjpython lessons/00-setup/view_g1.py`.
    You should get: a window with the G1 robot. The left mouse button rotates the camera, the wheel zooms. Close the window when you are done.
 
@@ -122,7 +122,7 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
 ??? note "Model not found or `FileNotFoundError`"
 
-    Menagerie was not downloaded or sits in a different place. Check that `third_party/mujoco_menagerie/unitree_g1/scene.xml` exists,
+    The model was not downloaded or sits in a different place. Run `python lessons/00-setup/fetch_model.py` and read its message. Check that `third_party/mujoco_menagerie/unitree_g1/scene.xml` exists,
     or set `G1_MODEL_PATH`. Run the scripts from the repository root.
 
 ??? note "macOS: `launch_passive` requires that the Python script be run under `mjpython`"
@@ -138,6 +138,11 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
     Run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and activate the environment again.
 
+??? note "`njnt` and `nu` differ from 30 and 29"
+
+    The model was not downloaded at the pinned commit, for example by a manual `git clone`. Delete the `third_party/mujoco_menagerie` folder
+    and run `python lessons/00-setup/fetch_model.py`.
+
 ??? note "The window opened black or empty"
 
     Update your graphics driver. If that doesn't help, note your computer model and OS and send them in [feedback](../feedback.md): we will add a fix here.
@@ -152,7 +157,7 @@ Submit:
 
 1. The full text output of `python lessons/00-setup/check_env.py`.
 2. A screenshot of the viewer window showing the whole robot. Add a caption saying what is shown and in which window.
-3. One line: how, in your opinion, `njnt` and `nu` differ. It is a guess; lesson 1 gives the correct answer.
+3. One or two lines: which `njnt` and `nu` your script printed and why, in your opinion, they are not equal. It is a guess; lesson 1 gives the correct answer.
 
 Grading criteria (the assignment is worth 5 points per [grading](../grading.md)):
 
@@ -160,7 +165,7 @@ Grading criteria (the assignment is worth 5 points per [grading](../grading.md))
 |---|---|---|
 | Script output | 3: versions as in `requirements.txt`, the last line is present | 1: the script runs but versions differ or the last line is missing |
 | Viewer screenshot | 1: the whole G1 robot is visible | 0: no screenshot or an empty scene |
-| Answer about `njnt` and `nu` | 1: two different quantities named, any guess | 0: no answer |
+| Answer about `njnt` and `nu` | 1: both numbers from your output are named and an explanation of why they differ is offered (any guess) | 0: no answer, or the numbers do not match the output |
 
 ## Check yourself
 

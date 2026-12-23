@@ -37,9 +37,10 @@ def main() -> int:
     except FileNotFoundError as err:
         print(err)
         return 1
-    except Exception as err:  # файл найден, но не читается: обычно неполная загрузка модели
-        print(f"Модель не загрузилась: {err}")
-        print("Проверьте, что клонирование Menagerie завершилось и в папке unitree_g1 есть папка assets.")
+    except ValueError as err:  # MuJoCo не смог разобрать XML или найти файлы модели
+        print(f"Модель не загрузилась (MuJoCo {mujoco.__version__}): {err}")
+        print("Проверьте, что в папке unitree_g1 есть папка assets (запустите fetch_model.py снова)")
+        print("и что версия MuJoCo совпадает с requirements.txt.")
         return 1
 
     # njnt включает свободный сустав корпуса, если он есть в модели.

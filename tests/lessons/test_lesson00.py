@@ -1,5 +1,6 @@
 """Проверка скрипта окружения занятия 0 на маленькой модели: G1 для теста не нужна."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ ARM = """<mujoco><worldbody><body><joint name="a" type="hinge"/><geom size="0.1"
 
 def run(env_path: Path):
     pytest.importorskip("mujoco")
-    env = {"PATH": "", "G1_MODEL_PATH": str(env_path)}
+    env = {**os.environ, "G1_MODEL_PATH": str(env_path)}
     return subprocess.run([sys.executable, "-I", str(SCRIPT)], env=env, capture_output=True, text=True)
 
 
@@ -33,6 +34,29 @@ def test_missing_model_gives_hint(tmp_path):
     result = run(tmp_path / "нет.xml")
     assert result.returncode == 1
     assert "Модель не найдена" in result.stdout
+
+
+def test_broken_model_reports_mujoco_version(tmp_path):
+    xml = tmp_path / "broken.xml"
+    xml.write_text("<mujoco><worldbody><geom type='mesh' mesh='нет'/></worldbody></mujoco>", encoding="utf-8")
+    result = run(xml)
+    assert result.returncode == 1
+    assert "Модель не загрузилась (MuJoCo" in result.stdout
+
+
+def test_real_g1_counts_match_sample_report():
+    """Настоящая G1: запускается, если модель скачана fetch_model.py или задана G1_MODEL_PATH."""
+    from g1course.model import default_model_path
+
+    path = default_model_path()
+    if not path.exists():
+        pytest.skip("G1 не скачана: python lessons/00-setup/fetch_model.py")
+    result = run(path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    sample = (ROOT / "solutions" / "lesson00" / "report.txt").read_text(encoding="utf-8")
+    for line in sample.splitlines():
+        if line.startswith(("MuJoCo:", "NumPy:", "Суставов", "Приводов")):
+            assert line in result.stdout
 
 
 def test_sample_report_matches_script_output_format():
