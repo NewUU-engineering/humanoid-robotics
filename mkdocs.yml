@@ -149,6 +149,8 @@ plugins:
             Отзывы студентов: Student feedback
             "Занятие 0. Установка и первый запуск G1": "Lesson 0. Installation and first G1 launch"
             "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
+            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
+            "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
             Оценивание: Grading
             Входные требования: Prerequisites
             Инструкция для преподавателя: Instructor guide
@@ -181,6 +183,8 @@ nav:
   - "Программа курса": syllabus.md
   - "Занятие 0. Установка и первый запуск G1": lessons/00-setup.md
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
+  - "Занятие 2. Математика для робота": lessons/02-math.md
+  - "Занятие 1. Из чего состоит модель робота": lessons/01-model.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
   - "Входные требования": prerequisites.md
