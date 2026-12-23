@@ -11,6 +11,7 @@ CODE_FILES = [
     "lessons/00-setup/check_env.py",
     "lessons/03-pd-control/assignment.py",
     "lessons/05-trajectories/assignment.py",
+    "lessons/04-kinematics/assignment.py",
     "src/g1course/model.py",
     "tools/grade.py",
 ]
