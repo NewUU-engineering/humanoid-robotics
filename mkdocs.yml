@@ -150,6 +150,7 @@ plugins:
             "Занятие 0. Установка и первый запуск G1": "Lesson 0. Installation and first G1 launch"
             "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
             "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
+            "Занятие 7. Запуск готового контроллера ходьбы": "Lesson 7. Running a ready-made walking controller"
             "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
             Оценивание: Grading
             Входные требования: Prerequisites
@@ -185,6 +186,7 @@ nav:
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
   - "Занятие 2. Математика для робота": lessons/02-math.md
   - "Занятие 1. Из чего состоит модель робота": lessons/01-model.md
+  - "Занятие 7. Запуск готового контроллера ходьбы": lessons/07-walking.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
   - "Входные требования": prerequisites.md

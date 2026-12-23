@@ -21,7 +21,7 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 | 4 | Forward and inverse kinematics of the arm |
 | 5 | Smooth motions and trajectories |
 | 6 | Centre of mass and balance |
-| 7 | Running a ready-made walking controller |
+| 7 | [Running a ready-made walking controller](lessons/07-walking.md) |
 | — | Final project |
 
 ## How long it takes
