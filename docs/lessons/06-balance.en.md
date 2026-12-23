@@ -163,7 +163,7 @@ The test only passes or fails; it does not count points. The teacher awards the 
 
     A waist angle that works for one `arm_pitch` does not work for another. Loop over waist angles, call `set_pose` and
     `center_of_mass`, and pick the angle where the center-of-mass `x` is closest to the middle of the band from the
-    practice. For `arm_pitch = -3` the waist hardly needs to move; for `-1.5` it has to lean back.
+    practice. For `arm_pitch = -3` the reference waist angle is close to zero (0.02 rad); for `-1.5` it has to lean back (about -0.36 rad).
 
 ??? note "Hint: the projection is inside the support area, but the robot falls"
 

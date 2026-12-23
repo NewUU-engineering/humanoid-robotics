@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import math
+
 import mujoco
 import numpy as np
 
@@ -12,7 +14,8 @@ import numpy as np
 KEYFRAME = "stand"
 # Робот «стоит», если за это время не упал: таз выше порога и корпус почти вертикален.
 MIN_PELVIS_HEIGHT = 0.6  # м; в стойке таз на высоте около 0,79 м
-MIN_UPRIGHT = 0.9  # z-компонента оси корпуса, 1 — строго вертикально
+MAX_TILT_DEG = 26  # наклон корпуса от вертикали, после которого считаем, что робот упал
+MIN_UPRIGHT = math.cos(math.radians(MAX_TILT_DEG))  # z-компонента оси корпуса, 1 — строго вертикально
 
 
 def foot_points(model, data) -> np.ndarray:
