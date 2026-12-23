@@ -13,6 +13,8 @@ CODE_FILES = [
     "lessons/06-balance/assignment.py",
     "lessons/06-balance/practice.ipynb",
     "lessons/06-balance/practice.en.ipynb",
+    "lessons/05-trajectories/assignment.py",
+    "lessons/04-kinematics/assignment.py",
     "src/g1course/model.py",
     "tools/grade.py",
 ]
