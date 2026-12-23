@@ -64,7 +64,7 @@
 
 ### Шаг 1. Получите курс
 
-1. Склонируйте репозиторий курса и перейдите в его папку: `git clone <адрес репозитория курса>`, затем `cd humanoid-robotics`.
+1. Склонируйте репозиторий курса и перейдите в его папку: `git clone https://github.com/NewUU-engineering/humanoid-robotics`, затем `cd humanoid-robotics`.
    Что должно получиться: команда `ls` (на Windows `dir`) показывает файлы `requirements.txt` и `mkdocs.yml`.
 
 ### Шаги 2–4. Окружение и пакеты

@@ -62,7 +62,7 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
 ### Step 1. Get the course
 
-1. Clone the course repository and go into its folder: `git clone <course repository URL>`, then `cd humanoid-robotics`.
+1. Clone the course repository and go into its folder: `git clone https://github.com/NewUU-engineering/humanoid-robotics`, then `cd humanoid-robotics`.
    You should get: `ls` (`dir` on Windows) shows `requirements.txt` and `mkdocs.yml`.
 
 ### Steps 2–4. Environment and packages
