@@ -3,12 +3,12 @@ name = "g1course"
 version = "0.1.0"
 description = "Учебный курс по гуманоидной робототехнике на MuJoCo и модели Unitree G1"
 readme = "README.md"
-requires-python = ">=3.10"
-# Точные версии закрепит задача 2. Они должны совпадать с requirements.txt.
+requires-python = ">=3.12"
+# Версии совпадают с requirements.txt.
 dependencies = [
-    "mujoco",
-    "numpy",
-    "matplotlib",
+    "mujoco==4.2.0",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
 ]
 
 [dependency-groups]

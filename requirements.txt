@@ -1,9 +1,9 @@
 # Зависимости для студентов (pip install -r requirements.txt).
-# Задача 2: закрепить точные версии (==) и сверить их с pyproject.toml.
-mujoco
-numpy
-matplotlib
-jupyter
+# Версии проверены на Python 3.12 (Linux). Те же версии записаны в pyproject.toml.
+mujoco==4.2.0
+numpy==2.5.5
+matplotlib==3.11.2
+jupyter==1.1.1
 
 # Сайт курса на шаблоне NewUU. Версии темы закреплены до минорной:
 # обновление темы делается отдельным коммитом.

@@ -36,8 +36,8 @@ uv run python tools/grade.py <номер занятия> <путь к решен
 
 ## Обновление версий
 
-Версии пакетов записаны в `pyproject.toml` и `requirements.txt` и должны совпадать. Коммит
-MuJoCo Menagerie с моделью G1 указан в занятии 0.
+Версии пакетов записаны в `pyproject.toml` и `requirements.txt` и должны совпадать. Версии закреплены на проверенном наборе mujoco 4.2.0, numpy 2.5.5, matplotlib 3.11.2, jupyter 1.1.1 (Python 3.12, Linux; macOS и Windows ещё не проверены). Коммит
+MuJoCo Menagerie с моделью G1 пока не закреплён: занятие 0 клонирует последнюю версию (`--depth 1`).
 
 1. Поменяйте версии в обоих файлах или коммит Menagerie.
 2. Выполните `uv sync`.
