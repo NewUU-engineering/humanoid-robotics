@@ -165,6 +165,7 @@ exclude_docs: |
   /HYPOTHESIS.md
   /ORIGIN.md
   /factory/
+  /lesson-template.md
 
 validation:
   omitted_files: warn
@@ -174,6 +175,7 @@ validation:
 
 nav:
   - "Главная": index.md
+  - "Результаты обучения": course.md
   - "Программа курса": syllabus.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md

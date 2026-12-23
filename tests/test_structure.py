@@ -13,7 +13,7 @@ CODE_FILES = [
     "src/g1course/model.py",
     "tools/grade.py",
 ]
-SITE_PAGES = ["index.md", "syllabus.md", "grading.md", "prerequisites.md", "teacher.md"]
+SITE_PAGES = ["index.md", "course.md", "syllabus.md", "grading.md", "prerequisites.md", "teacher.md"]
 
 
 @pytest.mark.parametrize("path", CODE_FILES)

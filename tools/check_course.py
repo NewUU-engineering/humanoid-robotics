@@ -18,7 +18,7 @@ NO_ALT = re.compile(r"!\[\s*\]\s*[(\[]")
 IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 ALT = re.compile(r"\balt\s*=\s*(\"[^\"]*\S[^\"]*\"|'[^']*\S[^']*')", re.IGNORECASE)
 # Not published on the site (exclude_docs in mkdocs.yml): factory documents and snippets.
-NOT_SITE = ("includes/", "factory/", "PRD.md", "PLAN.md", "HYPOTHESIS.md", "ORIGIN.md")
+NOT_SITE = ("includes/", "factory/", "PRD.md", "PLAN.md", "HYPOTHESIS.md", "ORIGIN.md", "lesson-template.md")
 BULLET = re.compile(r"^(?:[-*+]|\d+\.)\s+\S")
 
 

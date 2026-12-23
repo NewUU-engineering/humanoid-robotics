@@ -6,19 +6,7 @@ on the one before, so take them in order.
 
 ## What you will learn
 
-After the course you will be able to:
-
-| # | Outcome | Where it is checked |
-|---|---|---|
-| 1 | Install MuJoCo, load the G1 model and find bodies, joints and actuators in the model file | Lessons 0 and 1 |
-| 2 | Explain coordinate frames and rotations to the extent you need for working with a robot | Lesson 2 |
-| 3 | Write a PD controller, hold a joint at a target angle, put the robot into a given pose | Lesson 3 |
-| 4 | Compute the hand position and move it to a point with simple numerical inverse kinematics | Lesson 4 |
-| 5 | Build a smooth motion from a sequence of poses | Lesson 5 |
-| 6 | Explain why the robot falls from where its centre of mass is relative to the feet | Lesson 6 |
-| 7 | Run a ready-made walking controller and change its input commands | Lesson 7 |
-
-The final project checks outcomes 3–6 together.
+The learning outcomes and how each is checked are on the page [“Learning outcomes”](course.en.md).
 
 ## Lessons
 
@@ -34,8 +22,24 @@ The final project checks outcomes 3–6 together.
 | 7 | Running a ready-made walking controller |
 | — | Final project |
 
-Each lesson says at the start how long each part takes. We will refine the first estimates
-after the pilot group.
+## How long it takes
+
+The course takes about 41 hours in total. At 4–5 hours a week that is 9–10 weeks, so from two
+months up to one semester. The rest of the semester is a reserve, for example for
+resubmissions. This is our estimate and we will refine it after the pilot group. Each lesson says at the start how
+long each part takes.
+
+| Lesson | Time |
+|---|---|
+| 0 | ≈ 3 h |
+| 1 | ≈ 3 h |
+| 2 | ≈ 4 h |
+| 3 | ≈ 5 h |
+| 4 | ≈ 5 h |
+| 5 | ≈ 4 h |
+| 6 | ≈ 4 h |
+| 7 | ≈ 3 h |
+| Final project | ≈ 10 h |
 
 ## Out of scope
 
