@@ -50,7 +50,7 @@ R = R · R(axis, q)            # the joint itself rotated
 That is forward kinematics. By "hand" in this lesson we mean the origin of the frame of the link `left_wrist_yaw_link`
 (or `right_wrist_yaw_link`): a point at the wrist. The G1 model in `scene.xml` has no separate hand point, and MuJoCo computes link
 positions itself: the array `data.xpos` after `mujoco.mj_forward(model, data)`. In the practice you will compare your
-calculation with `data.xpos`: they agree to about 10⁻¹⁵ m.
+calculation with `data.xpos`: they agree to about 10⁻¹⁶ m.
 
 The G1 arm has seven joints: `shoulder_pitch`, `shoulder_roll`, `shoulder_yaw`, `elbow`, `wrist_roll`, `wrist_pitch` and
 `wrist_yaw`, with the prefix `left_` or `right_` and the suffix `_joint`. Take angle ranges from the model, for example
@@ -115,7 +115,7 @@ Takes ≈ 100 min. Notebook: `lessons/04-kinematics/practice.ipynb`. You need th
 5. Run the inverse kinematics and plot cells.
    What you should get: `итераций: 4`, final distance about 0.004 m (below the 0.005 m tolerance), a falling curve below the dashed tolerance line.
 6. Run the "Свои точки" cell, then add the point `[0.3, 0.1, 1.0]` to the list and run it again.
-   What you should get: for the first two points the final distance is below 0.005 m; for `[1.0, 0.2, 1.05]` there are 500 iterations and a distance of about 0.6 m: the point is unreachable. For your own point, decide yourself whether it was reached and from which number you can tell.
+   What you should get: for the first two points the final distance is below 0.005 m; for `[1.0, 0.2, 1.05]` there are 500 iterations and a distance of about 0.63 m: the point is unreachable. For your own point, decide yourself whether it was reached and from which number you can tell.
 7. Optional: set `SHOW_VIEWER = True` and run the last cell.
    What you should get: a window with G1, the left arm reaching for the point. On macOS run through `mjpython` instead of `python`.
 
@@ -141,7 +141,7 @@ Grading criteria (the assignment is worth 12 points under [grading](../grading.m
 | What we check | Full score | Partial score |
 |---|---|---|
 | `hand_position` matches `data.xpos` after an angle change (`test_hand_position_matches_mujoco`) | 2: passes | 0 |
-| `solve_ik` brings the hand to a reachable point (2 cases in `test_solve_ik_reaches_reachable_target`) | 6: 3 per case | 0 |
+| `solve_ik` brings the hand to a reachable point (4 cases in `test_solve_ik_reaches_reachable_target`, two of them near joint limits) | 6: 1.5 per case | 0 |
 | Only the joints in `joints` change (`test_other_joints_do_not_move`) | 2: passes | 0 |
 | An unreachable point gives a large distance and angles in range (`test_unreachable_target_is_reported_by_distance`) | 1: passes | 0 |
 | An unknown joint raises `KeyError` (`test_unknown_joint_is_reported`) | 1: passes | 0 |
