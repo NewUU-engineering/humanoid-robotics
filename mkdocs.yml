@@ -151,6 +151,7 @@ plugins:
             "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
             "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
             "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
+            "Занятие 6. Центр масс и баланс": "Lesson 6. Center of mass and balance"
             "Занятие 5. Плавные движения и траектории": "Lesson 5. Smooth motion and trajectories"
             Оценивание: Grading
             Входные требования: Prerequisites
@@ -183,6 +184,10 @@ nav:
   - "Результаты обучения": course.md
   - "Программа курса": syllabus.md
   - "Занятие 0. Установка и первый запуск G1": lessons/00-setup.md
+  - "Занятие 1. Из чего состоит модель робота": lessons/01-model.md
+  - "Занятие 2. Математика для робота": lessons/02-math.md
+  - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
+  - "Занятие 6. Центр масс и баланс": lessons/06-balance.md
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
   - "Занятие 4. Прямая и обратная кинематика руки": lessons/04-kinematics.md
   - "Занятие 2. Математика для робота": lessons/02-math.md
