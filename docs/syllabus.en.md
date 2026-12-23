@@ -22,7 +22,7 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 | 5 | [Smooth motions and trajectories](lessons/05-trajectories.md) |
 | 6 | Centre of mass and balance |
 | 7 | Running a ready-made walking controller |
-| — | Final project |
+| — | [Final project](lessons/08-final-project.md) |
 
 ## How long it takes
 

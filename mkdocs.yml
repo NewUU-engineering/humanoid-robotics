@@ -190,6 +190,7 @@ nav:
   - "Занятие 2. Математика для робота": lessons/02-math.md
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
   - "Занятие 5. Плавные движения и траектории": lessons/05-trajectories.md
+  - "Итоговый проект": lessons/08-final-project.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
   - "Входные требования": prerequisites.md
