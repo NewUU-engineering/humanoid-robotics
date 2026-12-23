@@ -27,7 +27,7 @@ def pose_at(t, waypoints, segment_time):
     segment_time -- сколько секунд длится переход от одной позы к следующей
     Поза waypoints[0] -- в момент 0, waypoints[1] -- в момент segment_time и так далее.
     Внутри перехода угол идёт от старого значения к новому по smoothstep. До начала и после
-    конца возвращается первая и последняя поза. Верните новый словарь {имя сустава: угол}.
+    конца возвращается первая и последняя поза. Если поза одна, всегда возвращается она. Верните новый словарь {имя сустава: угол}.
     """
     raise NotImplementedError("Напишите pose_at")
 
@@ -58,6 +58,8 @@ if __name__ == "__main__":
     from g1course.model import load_model
     from g1course.video import record_gif
 
+    if len(MY_WAYPOINTS) < 4:
+        raise SystemExit("Заполните MY_WAYPOINTS: нужно не меньше 4 поз.")
     model, data = load_model()
     times, qpos = follow_trajectory(model, data, MY_WAYPOINTS, MY_SEGMENT_TIME, kp=200.0, kd=8.0)
     print("Сохранено:", record_gif(model, qpos, "my_motion.gif", fps=1 / SAMPLE_DT))

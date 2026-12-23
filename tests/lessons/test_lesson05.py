@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 KP, KD = 200.0, 8.0  # при них образец устойчив на всех суставах G1
 SEGMENT = 1.0  # с на переход
-# Допуски выбраны по расчёту на образце (G1 из Menagerie, MuJoCo 4.2.0): на образце ошибка в
-# узлах траектории до 0,04 рад, в середине перехода до 0,06 рад. Допуск 0,15 рад даёт запас.
+# Допуски выбраны по прогону образца (G1 из Menagerie на закреплённом коммите, MuJoCo 4.2.0):
+# ошибка в узлах траектории до 0,046 рад, шаг угла за кадр до 0,045 рад. Допуски дают запас.
 NODE_TOL = 0.15  # рад: ошибка угла в момент, когда поза должна быть достигнута
 SMOOTH_TOL = 0.1  # рад: за один кадр (0,02 с) угол меняется не больше этого
 
@@ -84,6 +84,10 @@ def test_pose_at_is_smooth_between_poses(solution):
     assert pose(0.5, [A, B, C], 2.0)["x"] == pytest.approx(0.15625), "используйте smoothstep, а не линейную интерполяцию"
 
 
+def test_pose_at_single_pose(solution):
+    assert solution.pose_at(0.7, [A], 1.0) == pytest.approx(A)
+
+
 def test_pose_at_returns_new_dict(solution):
     result = solution.pose_at(0.0, [A, B], 1.0)
     result["x"] = 100.0
@@ -146,3 +150,48 @@ def test_save_gif(tmp_path):
     path = save_gif(frames, tmp_path / "x.gif", fps=25)
     with Image.open(path) as gif:
         assert gif.n_frames == 3
+
+
+def test_render_frames_logic(monkeypatch):
+    """Логика render_frames без OpenGL: подменяем Renderer, проверяем позы и число кадров."""
+    import mujoco
+
+    from g1course import video
+
+    seen = []
+
+    class FakeRenderer:
+        def __init__(self, model, height, width):
+            self.shape = (height, width, 3)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def update_scene(self, data, **kwargs):
+            seen.append(data.qpos.copy())
+
+        def render(self):
+            return np.zeros(self.shape, dtype=np.uint8)
+
+    monkeypatch.setattr(mujoco, "Renderer", FakeRenderer)
+    model, data = load_g1()
+    qpos = np.tile(data.qpos, (4, 1))
+    qpos[:, 7] = [0.0, 0.1, 0.2, 0.3]
+    frames = video.render_frames(model, qpos, width=16, height=8)
+    assert len(frames) == 4 and frames[0].shape == (8, 16, 3)
+    assert [round(q[7], 2) for q in seen] == [0.0, 0.1, 0.2, 0.3]
+
+
+def test_render_frames_real():
+    """Настоящая отрисовка: нужен OpenGL. Без него (например, в CI) тест пропускается."""
+    model, data = load_g1()
+    from g1course import video
+
+    try:
+        frames = video.render_frames(model, [data.qpos.copy()] * 2, width=64, height=48)
+    except Exception as err:  # нет EGL/OSMesa/экрана
+        pytest.skip(f"OpenGL недоступен: {type(err).__name__}")
+    assert len(frames) == 2 and frames[0].shape == (48, 64, 3) and frames[0].std() > 0
