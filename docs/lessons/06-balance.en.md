@@ -142,7 +142,7 @@ checks: center-of-mass tolerance 1e-4 m (0.1 mm), standing time 5 s of simulatio
 
 | What we check | Full score | Partial score |
 |---|---|---|
-| `center_of_mass` matches MuJoCo in four poses (tests `test_center_of_mass_matches_mujoco`) | 3: all four pass | 1: of the four, only the `[стойка]` test (standing pose) passes |
+| `center_of_mass` matches MuJoCo in four poses (tests `test_center_of_mass_matches_mujoco`) | 3: all four pass | 1: of the four, only the `standing` test (standing pose) passes |
 | `balanced_pose` makes the robot stand for 5 s for three arm angles (`test_balanced_pose_stands_alone`) | 6: 2 for each angle | 0: the robot falls |
 | Pose angles are inside the joint ranges (`test_pose_angles_are_inside_joint_ranges`) | condition: without it the pose earns no points | 0 |
 
