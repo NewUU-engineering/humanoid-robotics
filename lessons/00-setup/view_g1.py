@@ -1,7 +1,7 @@
 """Открывает модель G1 в интерактивном просмотрщике MuJoCo.
 
-Windows и Linux: python lessons/00-setup/view_g1.py
-macOS:           mjpython lessons/00-setup/view_g1.py
+Все системы: python lessons/00-setup/view_g1.py
+(на macOS не проверено; если окно не открылось, попробуйте mjpython)
 Закройте окно, чтобы выйти.
 """
 

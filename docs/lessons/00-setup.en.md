@@ -58,10 +58,6 @@ at the repository root.
     If you run `pip install` without an activated environment, packages go into the system Python.
     Before installing, make sure `(.venv)` appears at the start of the terminal line.
 
-!!! note "macOS: the viewer starts with a different command"
-
-    On macOS the MuJoCo window opens only through `mjpython`, not `python`. This is marked in step 7.
-
 Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
 ### Step 1. Get the course
@@ -105,7 +101,7 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
    If the repository is elsewhere, set the path in `G1_MODEL_PATH` (Windows PowerShell: `$env:G1_MODEL_PATH="C:\path\scene.xml"`, macOS and Linux: `export G1_MODEL_PATH=/path/scene.xml`).
 6. Run the check: `python lessons/00-setup/check_env.py`.
    You should get: the last line `Окружение готово.` (the script prints in Russian: "Environment ready."), above it MuJoCo version `4.2.0` and the lines `Суставов (njnt): 30` and `Приводов (nu): 29`. The script reads the model and shows how many joints (`njnt`) and actuators (`nu`) it has. If your numbers differ, your model version is different: run `fetch_model.py` again.
-7. Open the viewer. Windows and Linux: `python lessons/00-setup/view_g1.py`. macOS: `mjpython lessons/00-setup/view_g1.py`.
+7. Open the viewer. On all systems: `python lessons/00-setup/view_g1.py`.
    You should get: a window with the G1 robot. The left mouse button rotates the camera, the wheel zooms. Close the window when you are done.
 
 ## Common installation errors
@@ -127,7 +123,7 @@ Takes ≈ 60 min. Steps 1–4 depend on your system: follow the block for yours.
 
 ??? note "macOS: `launch_passive` requires that the Python script be run under `mjpython`"
 
-    On macOS start the viewer with `mjpython`, not `python`.
+    You will not see this error in this lesson: `view_g1.py` uses `mujoco.viewer.launch`, which works with plain `python`. In later lessons that open the window through `launch_passive`, macOS needs `mjpython` instead of `python`. The macOS setup has not been tested on a real Mac yet: if the window does not open, try `mjpython lessons/00-setup/view_g1.py` and tell us through the feedback form.
 
 ??? note "Linux: the window does not open, GLFW or `DISPLAY` error"
 
@@ -181,11 +177,11 @@ Grading criteria (the assignment is worth 5 points per [grading](../grading.md))
 
         A "model not found" message (in Russian) with the path and a hint how to download Menagerie or set `G1_MODEL_PATH`. The exit code is 1.
 
-3. How does launching the viewer differ on macOS?
+3. Why does macOS have the `mjpython` command, and does `view_g1.py` need it?
 
     ??? note "Answer"
 
-        Use `mjpython` instead of `python`, otherwise the window won't open.
+        With `launch_passive` on macOS the window must open on the main thread, so the script is run through `mjpython`. `view_g1.py` calls `launch`, so plain `python` is enough.
 
 4. You see `ModuleNotFoundError: No module named 'mujoco'` with the environment activated. What do you check first?
 

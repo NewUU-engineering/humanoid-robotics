@@ -10,6 +10,7 @@ can handle the entry test below, you know enough to start.
   need to write your own classes.
 - NumPy: you do not have to know arrays, but they are everywhere in the course. If you can
   create an array and add two arrays, that is enough; the lessons explain the rest.
+- Python 3.12 or newer: the course packages do not install on older versions. Check `python --version`.
 - Terminal: change a folder, run a Python script, create a virtual environment.
 - Maths and mechanics are optional: lesson 2 gives you the minimum.
 
