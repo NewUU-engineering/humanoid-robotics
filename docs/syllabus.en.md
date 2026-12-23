@@ -14,7 +14,7 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 |---|---|
 | 0 | [Installing MuJoCo and first run of G1](lessons/00-setup.md) |
 | 1 | What a robot model is made of |
-| 2 | Maths for the robot |
+| 2 | [Maths for the robot](lessons/02-math.md) |
 | 3 | Joint control and the PD controller |
 | 4 | Forward and inverse kinematics of the arm |
 | 5 | Smooth motions and trajectories |

@@ -148,6 +148,7 @@ plugins:
             Программа курса: Syllabus
             Отзывы студентов: Student feedback
             "Занятие 0. Установка и первый запуск G1": "Lesson 0. Installation and first G1 launch"
+            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
             Оценивание: Grading
             Входные требования: Prerequisites
             Инструкция для преподавателя: Instructor guide
@@ -179,6 +180,7 @@ nav:
   - "Результаты обучения": course.md
   - "Программа курса": syllabus.md
   - "Занятие 0. Установка и первый запуск G1": lessons/00-setup.md
+  - "Занятие 2. Математика для робота": lessons/02-math.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
   - "Входные требования": prerequisites.md
