@@ -137,8 +137,13 @@ def test_follow_trajectory_keeps_other_joints_and_base(solution):
 
 def test_unknown_joint_is_reported(solution):
     model, data = load_g1()
-    with pytest.raises(Exception):
+    try:
         solution.follow_trajectory(model, data, [{"нет_такого": 0.0}, {"нет_такого": 1.0}], 0.1, KP, KD)
+    except NotImplementedError:
+        pytest.fail("follow_trajectory не написана: заготовка с NotImplementedError не считается решением")
+    except Exception:
+        return  # любая другая ошибка: неизвестный сустав замечен
+    pytest.fail("неизвестное имя сустава должно давать ошибку")
 
 
 def test_save_gif(tmp_path):

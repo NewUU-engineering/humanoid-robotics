@@ -53,3 +53,26 @@ def follow_trajectory(model, data, waypoints, segment_time, kp, kd):
             times.append(data.time)
             frames.append(data.qpos.copy())
     return np.array(times), np.array(frames)
+
+
+# Образец своей последовательности: приседание с взмахом руки (4 позы, 5 суставов).
+MY_WAYPOINTS = [
+    {"left_hip_pitch_joint": 0.0, "right_hip_pitch_joint": 0.0, "left_knee_joint": 0.0, "right_knee_joint": 0.0,
+     "right_shoulder_pitch_joint": 0.0},
+    {"left_hip_pitch_joint": -0.6, "right_hip_pitch_joint": -0.6, "left_knee_joint": 1.1, "right_knee_joint": 1.1,
+     "right_shoulder_pitch_joint": -1.0},
+    {"left_hip_pitch_joint": -0.6, "right_hip_pitch_joint": -0.6, "left_knee_joint": 1.1, "right_knee_joint": 1.1,
+     "right_shoulder_pitch_joint": -0.3},
+    {"left_hip_pitch_joint": 0.0, "right_hip_pitch_joint": 0.0, "left_knee_joint": 0.0, "right_knee_joint": 0.0,
+     "right_shoulder_pitch_joint": 0.0},
+]
+MY_SEGMENT_TIME = 1.0  # с на один переход
+
+
+if __name__ == "__main__":
+    from g1course.model import load_model
+    from g1course.video import record_gif
+
+    model, data = load_model()
+    times, qpos = follow_trajectory(model, data, MY_WAYPOINTS, MY_SEGMENT_TIME, kp=200.0, kd=8.0)
+    print("Сохранено:", record_gif(model, qpos, "my_motion.gif", fps=1 / SAMPLE_DT))

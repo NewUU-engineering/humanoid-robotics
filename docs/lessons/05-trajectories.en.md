@@ -108,10 +108,11 @@ Takes ≈ 90 min. Notebook: `lessons/05-trajectories/practice.ipynb`. You need t
    What you should get: a plot with three angles of the right arm. The solid curves follow the dashed targets and almost touch them
    at 1, 2 and 3 s.
 7. Run the "Своя последовательность" (your own sequence) cell, then change the angles or `MY_SEGMENT_TIME` and run it again.
-   What you should get: a plot without jerks, and the "наибольший шаг угла между кадрами" (largest angle step between frames) number is below 0.1 rad. Reduce
-   `MY_SEGMENT_TIME` to 0.2 s: the tracking error grows and the curve visibly lags behind the poses.
-8. Optional: set `RECORD_VIDEO = True`, rerun the last cell, then open `my_wave.gif`.
-   What you should get: a file `my_wave.gif` in the repository root; G1 raises the right arm and waves the forearm.
+   What you should get: solid angle curves without jerks follow the dashed targets, and the "наибольший шаг угла между кадрами" (largest angle step between frames) number is below 0.1 rad. Reduce
+   `MY_SEGMENT_TIME` to 0.2 s: the "ошибка слежения" (tracking error) number grows and the solid curves visibly lag behind the dashed poses.
+8. Optional: set `RECORD_VIDEO = True` in the first code cell and run that cell again (the value is read from there), then
+   rerun the last cell and open `my_wave.gif`.
+   What you should get: a file `my_wave.gif` in the notebook folder `lessons/05-trajectories/`; G1 raises the right arm and waves the forearm.
    If an OpenGL error appears instead, see the warning above.
 
 ## Assignment: a sequence of poses and a video
@@ -145,7 +146,7 @@ Grading criteria (the assignment is worth 9 points under [grading](../grading.md
 
 | What we check | Full score | Partial score |
 |---|---|---|
-| `pose_at`: ends, middle of a transition, `smoothstep`, new dictionary (tests `test_pose_at_*`) | 3: all tests pass | 1: only `test_pose_at_nodes_and_clamping` passes |
+| `pose_at`: ends, middle of a transition, `smoothstep`, new dictionary (tests `test_pose_at_*`) | 3: all tests pass | 2: all pass except `test_pose_at_is_smooth_between_poses` (for example, linear interpolation); 1: only `test_pose_at_nodes_and_clamping` passes |
 | `follow_trajectory`: angles in the poses, smoothness, other joints and trunk stay, error for a wrong name | 3: all tests pass | 1: both cases of `test_follow_trajectory_reaches_every_pose` pass, the other tests don't |
 | Your own sequence: at least 4 poses and 2 joints, the video opens, the motion is smooth, no falling or jerks | 3: all done | 1: there is a video, but the motion is jerky or there are fewer than 4 poses |
 
