@@ -37,9 +37,10 @@ The course is passed if both conditions hold:
 
 ## Submitting and resubmitting
 
-- You submit an assignment as a pull request with your solution to a separate repository for
-  student answers (not to the course materials repository). The instructor tells you its
-  address. The autotests run on the pull request automatically and you see the result at once.
+- Draft scheme, not final: you submit an assignment as a pull request to a separate
+  repository for student answers, and autotests run on the pull request. Who creates the
+  repository and where the tests run is not decided yet. The instructor will announce the
+  final procedure.
 - You can submit labs at any time until the end of the course. There are no hard deadlines per
   lesson.
 - You can resubmit each assignment 2 times after the first attempt. The best result counts.

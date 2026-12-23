@@ -24,9 +24,9 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 
 ## How long it takes
 
-The course is designed for one semester: about 9 weeks at 4–5 hours a week, roughly 41 hours
-in total. If you prefer a slower pace, you have up to 15 weeks (a semester). This is
-our estimate and we will refine it after the pilot group. Each lesson says at the start how
+The course takes about 41 hours in total. At 4–5 hours a week that is 9–10 weeks, so from two
+months up to one semester. The rest of the semester is a reserve, for example for
+resubmissions. This is our estimate and we will refine it after the pilot group. Each lesson says at the start how
 long each part takes.
 
 | Lesson | Time |
