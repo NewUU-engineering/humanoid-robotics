@@ -60,6 +60,13 @@ def model():
     from g1course.model import default_model_path, load_model
 
     if not default_model_path().exists():
+        import subprocess
+        import sys
+
+        done = subprocess.run([sys.executable, str(ROOT / "lessons" / "00-setup" / "fetch_model.py")], capture_output=True)
+        if done.returncode != 0 and os.environ.get("CI"):
+            pytest.fail("Не удалось скачать модель G1 в CI: " + done.stdout.decode(errors="replace"))
+    if not default_model_path().exists():
         pytest.skip("G1 не скачана: python lessons/00-setup/fetch_model.py")
     return load_model()[0]
 
@@ -113,3 +120,12 @@ def test_checker_rejects_wrong_range_and_missing_joint(model):
     problems = check(model, render(broken))
     assert any("диапазон" in p for p in problems)
     assert any("Не хватает" in p for p in problems)
+
+
+def test_sample_answer_names_narrowest_joint(model):
+    """Ответ в образце про самый узкий диапазон совпадает с моделью для каждой конечности из образца."""
+    text = SAMPLE.read_text(encoding="utf-8")
+    for side, limb in [("left", "leg"), ("right", "leg"), ("left", "arm")]:
+        rows = expected_rows(model, side, limb)
+        narrowest = min(rows, key=lambda r: r[2] - r[1])[0]
+        assert narrowest in text, f"В образце нет ответа про самый узкий сустав: {narrowest}"

@@ -69,9 +69,11 @@ the actuator a number `ctrl`, and what it means depends on the type:
 - **Position.** `ctrl` is the target angle. MuJoCo computes the torque itself: `kp·(ctrl − angle) − kv·velocity`.
   Such an actuator has `gainprm[0] = kp` and `biasprm = [0, −kp, −kv]`.
 
-In the G1 file all actuators are written with the tag `<position ... forcerange="-88 88"/>`: they are position
-actuators with `kp = 500`. `forcerange` limits the resulting torque. The Menagerie author marks these actuators as
-needing tuning: in lesson 3 you will write your own controller on top of them.
+In the G1 file all actuators are written with the tag `<position class="g1" ... forcerange="-88 88"/>`: they are
+position actuators, and `kp = 500` is set once in `<default class="g1">`. `forcerange` differs per actuator: ±88,
+±139, ±50, ±25 or ±5 N·m (the knee and `hip_roll` have ±139). It limits the resulting torque. The Menagerie README
+lists among the modelling steps "Added joint position actuators (needs tuning)", so the actuators need tuning: in
+lesson 3 you will write your own controller on top of them.
 
 !!! note "Where the model comes from and its license"
 
@@ -130,8 +132,8 @@ Submit:
 2. Two or three lines of answer under the table: which joint of your limb has the narrowest range in degrees, and what
    type its actuators are (torque or position), with a reason.
 
-Check the table before submitting with `python tools/grade.py 1 table.md`.
-What you should get: `passed` at the end. If the test fails, it says which row is wrong.
+Check the table before submitting with `python tools/grade.py 1 table.md` (the script is in the repository, folder `tools/`).
+What you should get: `passed` at the end (`skipped` means the model is not downloaded: run `python lessons/00-setup/fetch_model.py` first). If the test fails, it says which row is wrong.
 
 Grading criteria (the assignment is worth 8 points per [grading](../grading.md); the split inside the assignment is
 proposed by the material author and awaits confirmation):
