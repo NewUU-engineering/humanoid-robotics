@@ -23,10 +23,10 @@ STAND_SECONDS = 5.0
 ARM_PITCHES = [-3.0, -2.5, -2.0, -1.5, -1.0, -0.5]
 # Позы для проверки центра масс: ни одной нет в примере занятия.
 COM_POSES = {
-    "стойка": {},
-    "одна рука вперёд": {"left_shoulder_pitch_joint": -1.8},
-    "колено и поясница": {"left_knee_joint": 0.9, "waist_pitch_joint": 0.4},
-    "правая рука в сторону": {"right_shoulder_roll_joint": -1.2, "waist_roll_joint": 0.3},
+    "standing": {},
+    "one_arm_forward": {"left_shoulder_pitch_joint": -1.8},
+    "knee_and_waist": {"left_knee_joint": 0.9, "waist_pitch_joint": 0.4},
+    "right_arm_side": {"right_shoulder_roll_joint": -1.2, "waist_roll_joint": 0.3},
 }
 
 
@@ -64,7 +64,7 @@ def test_center_of_mass_matches_mujoco(solution, g1, name):
     assert com.shape == (3,), "center_of_mass должна вернуть три числа: x, y, z"
     expected = data.subtree_com[1]
     assert np.abs(com - expected).max() < COM_TOL, (
-        f"поза «{name}»: центр масс {com.round(4)} м, а MuJoCo считает {expected.round(4)} м. "
+        f"поза {name}: центр масс {com.round(4)} м, а MuJoCo считает {expected.round(4)} м. "
         "Проверьте: берёте ли вы массы всех тел, кроме мира, и положения центров масс тел (data.xipos)"
     )
 
