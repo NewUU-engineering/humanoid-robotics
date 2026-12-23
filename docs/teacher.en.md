@@ -34,12 +34,19 @@ What to check by hand, even when the autograder passes:
 
 Grade assignments without an autograder with the criteria table in the assignment itself.
 
+## G1 model license
+
+`unitree_g1/LICENSE` in Menagerie is BSD 3-Clause (Unitree Robotics, 2016–2023): use and redistribution, including
+commercial, are allowed if the copyright notice and disclaimer are kept, and the copyright holder's name may not be used
+for endorsement without permission. The course does not copy the model: students download it with `fetch_model.py`, and
+the notice comes with the files. Source: https://github.com/google-deepmind/mujoco_menagerie/blob/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1/LICENSE. This is a reading of the license text, not legal advice.
+
 ## Updating versions
 
 Package versions are in `pyproject.toml` and `requirements.txt` and must match. The MuJoCo
-Menagerie commit with the G1 model is given in lesson 0.
+Menagerie commit with the G1 model is pinned in `COMMIT` in `lessons/00-setup/fetch_model.py`.
 
-1. Change the versions in both files, or the Menagerie commit.
+1. Change the versions in both files, or `COMMIT` in `fetch_model.py`. After changing the commit, recheck the `njnt` and `nu` numbers in the lesson and the sample solution.
 2. Run `uv sync`.
 3. Run the environment check `uv run python lessons/00-setup/check_env.py`, the tests
    `uv run pytest` and every lesson notebook.

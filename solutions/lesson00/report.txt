@@ -1,0 +1,7 @@
+Python: 3.12.16
+MuJoCo: 4.2.0
+NumPy: 2.5.5
+Модель: /work/third_party/mujoco_menagerie/unitree_g1/scene.xml
+Суставов (njnt): 30
+Приводов (nu): 29
+Окружение готово.
