@@ -148,9 +148,9 @@ plugins:
             Программа курса: Syllabus
             Отзывы студентов: Student feedback
             "Занятие 0. Установка и первый запуск G1": "Lesson 0. Installation and first G1 launch"
-            "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
-            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
             "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
+            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
+            "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
             "Занятие 6. Центр масс и баланс": "Lesson 6. Center of mass and balance"
             Оценивание: Grading
             Входные требования: Prerequisites
