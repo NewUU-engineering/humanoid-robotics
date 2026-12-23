@@ -5,6 +5,7 @@
 """
 
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -84,6 +85,10 @@ def check(model, text):
         return [f"Не удалось понять, какая конечность в таблице: первый сустав «{names[0]}»."]
     want = {r[0]: r for r in expected_rows(model, side, limb)}
     problems = []
+    for dup in sorted({n for n in names if names.count(n) > 1}):
+        problems.append(f"Сустав {dup} записан в таблице несколько раз.")
+    if len({n.split("_")[0] for n in names}) > 1:
+        problems.append("В таблице суставы разных сторон: оставьте одну конечность (первый сустав задаёт, какую).")
     for missing in sorted(set(want) - set(names)):
         problems.append(f"Не хватает сустава {missing}.")
     for name, lo, hi, act, force in rows:
@@ -122,10 +127,19 @@ def test_checker_rejects_wrong_range_and_missing_joint(model):
     assert any("Не хватает" in p for p in problems)
 
 
+def test_checker_rejects_duplicates_and_mixed_sides(model):
+    rows = expected_rows(model, "right", "leg")
+    assert any("несколько раз" in p for p in check(model, render(rows + rows[:1])))
+    mixed = rows[:2] + expected_rows(model, "left", "leg")[2:]
+    assert any("разных сторон" in p for p in check(model, render(mixed)))
+
+
 def test_sample_answer_names_narrowest_joint(model):
-    """Ответ в образце про самый узкий диапазон совпадает с моделью для каждой конечности из образца."""
+    """Фраза «самый узкий диапазон … `сустав`» в образце называет сустав, который самый узкий в модели."""
     text = SAMPLE.read_text(encoding="utf-8")
-    for side, limb in [("left", "leg"), ("right", "leg"), ("left", "arm")]:
-        rows = expected_rows(model, side, limb)
-        narrowest = min(rows, key=lambda r: r[2] - r[1])[0]
-        assert narrowest in text, f"В образце нет ответа про самый узкий сустав: {narrowest}"
+    named = re.findall(r"[Сс]амый узкий диапазон[^`\n]*`([^`]+)`", text)
+    expected = [
+        min(expected_rows(model, side, limb), key=lambda r: r[2] - r[1])[0]
+        for side, limb in [("left", "leg"), ("right", "leg"), ("left", "arm")]
+    ]
+    assert named == expected

@@ -107,8 +107,9 @@ Takes ≈ 50 min. Run all commands from the repository root with the `.venv` env
 7. Run sections "3. Приводы" and "4. Какой сустав двигает какой привод".
    What you should get: every actuator has `kp` of 500, the knee torque is ±139 N·m, and the list "Суставы без привода"
    holds one name: `floating_base_joint`. Actuator types: `{'позиция'}` (position).
-8. Run section "5. Левая нога одной таблицей" and replace the prefix `"left_hip"` with `"right_hip"`.
-   What you should get: the `right_hip_roll_joint` range is `-2.97 … 0.52`, the left one mirrored in sign.
+8. Run section "5. Таблица суставов по префиксу" and replace the prefix `"left_hip"` with `"left_ankle"`.
+   What you should get: two rows, `left_ankle_pitch_joint` with range `-0.87 … 0.52` and `left_ankle_roll_joint`
+   with range `-0.26 … 0.26`. The notebook does not build a table for a whole limb: that is the assignment.
 9. Run section "6. Поза по умолчанию".
    What you should get: the left knee angle is `0.0` and lies within the range. No viewer window opens.
 
@@ -135,8 +136,16 @@ Submit:
 Check the table before submitting with `python tools/grade.py 1 table.md` (the script is in the repository, folder `tools/`).
 What you should get: `passed` at the end (`skipped` means the model is not downloaded: run `python lessons/00-setup/fetch_model.py` first). If the test fails, it says which row is wrong.
 
-Grading criteria (the assignment is worth 8 points per [grading](../grading.md); the split inside the assignment was
-approved by the course author):
+## Reference solution
+
+The reference lives with the teacher, in `solutions/lesson01/`: it is not published on the site or given to students.
+It covers the left leg and answers for the right leg and the left arm. Assignments are checked with
+`tools/grade.py 1`, which compares the table with the reference by default.
+
+## Grading criteria
+
+The assignment is worth 8 points per [grading](../grading.md); the split inside the assignment was approved by the
+course author.
 
 | What we check | Full score | Partial score |
 |---|---|---|
@@ -147,17 +156,18 @@ approved by the course author):
 
 Two reviewers reach the same result: the table is checked by `tools/grade.py`, the answer is compared with the reference.
 
-??? note "Hint: positive and negative ranges are mixed up"
+??? note "Common mistakes: positive and negative ranges are mixed up"
 
     On the right side some range signs are mirrored relative to the left. For example, `hip_roll`. Do not copy rows
-    from the left side: take values from the notebook with the right prefix.
+    from the left side: take the `limb_table` function from the notebook and call it with the prefix of your side,
+    for example `"right_"`. Do not include extra joints (the arms, if you chose a leg).
 
-??? note "Hint: the actuator is not found by name"
+??? note "Common mistakes: the actuator is not found by name"
 
     In G1 the actuator and joint names match, but the reliable link is `model.actuator_trnid`. Look for the actuator
     that refers to your joint, as in section 4 of the notebook.
 
-??? note "Hint: degrees instead of radians"
+??? note "Common mistakes: degrees instead of radians"
 
     `grade.py` expects radians. If your numbers look like 165, you wrote degrees: convert with `np.radians(...)` or
     copy the values from the "rad" columns.
