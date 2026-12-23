@@ -86,11 +86,12 @@ def test_balanced_pose_stands_alone(solution, g1, arm_pitch):
     )
 
 
-def test_pose_angles_are_inside_joint_ranges(solution, g1):
+@pytest.mark.parametrize("arm_pitch", ARM_PITCHES)
+def test_pose_angles_are_inside_joint_ranges(solution, g1, arm_pitch):
     import mujoco
 
     model, data = g1
-    pose = solution.balanced_pose(model, data, ARM_PITCHES[0])
+    pose = solution.balanced_pose(model, data, arm_pitch)
     for name, angle in pose.items():
         joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
         assert joint >= 0, f"в модели нет сустава {name}"

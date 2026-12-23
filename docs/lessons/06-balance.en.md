@@ -84,21 +84,21 @@ projection near the middle of the support area, not just "somewhere inside".
 
 ## Practice
 
-Takes ≈ 90 min. Notebook: `lessons/06-balance/practice.ipynb`. You need the G1 model from lesson 0.
+Takes ≈ 90 min. Notebook: `lessons/06-balance/practice.en.ipynb` (the Russian one is `practice.ipynb`). You need the G1 model from lesson 0.
 
 !!! warning "Run from the repository root, in the `.venv` environment"
 
     The notebook loads the model from the path set in lesson 0. If `third_party/mujoco_menagerie` is missing, run
     `python lessons/00-setup/fetch_model.py`.
 
-1. Open the notebook: `jupyter notebook lessons/06-balance/practice.ipynb`.
-   Expected result: the notebook "Занятие 6. Центр масс и область опоры" opens in the browser.
-2. Run the first two cells (Shift+Enter) and the cell "1. Центр масс".
+1. Open the notebook: `jupyter notebook lessons/06-balance/practice.en.ipynb`.
+   Expected result: the notebook "Lesson 6. Center of mass and support area" opens in the browser.
+2. Run the first two cells (Shift+Enter) and the cell "1. Center of mass".
    Expected result: robot mass 33.34 kg; your center of mass `(0.0033, 0.0001, 0.6919)` matches the MuJoCo numbers.
-3. Run the cell "2. Область опоры".
+3. Run the cell "2. Support area".
    Expected result: a top view with a light-blue rectangle of the feet and a green cross for the center-of-mass projection
-   almost in the middle of the rectangle, and the line `внутри области опоры: True`.
-4. Run the cells of section 3, "Что будет без закрепления".
+   almost in the middle of the rectangle, and the line `inside the support area: True`.
+4. Run the cells of section 3, "What happens without the pin".
    Expected result: the cross has moved forward but is still inside the support area (`True`), and `stand_test` prints
    `'stood': False` with a fall time of about 1.6 s.
 5. Run section 4 and look at the plot.
@@ -137,14 +137,16 @@ A solution fitted to the example will not pass.
 Hand in: the `assignment.py` file and the full output of `tools/grade.py`.
 
 Grading criteria (the assignment is worth 9 points in the [grading](../grading.md)). The test `tests/lessons/test_lesson06.py`
-checks: center-of-mass tolerance 0.1 mm, standing time 5 s of simulation; the robot counts as fallen if the pelvis is below
+checks: center-of-mass tolerance 1e-4 m (0.1 mm), standing time 5 s of simulation; the robot counts as fallen if the pelvis is below
 0.6 m or the torso is tilted more than 26° from vertical.
 
 | What we check | Full score | Partial score |
 |---|---|---|
-| `center_of_mass` matches MuJoCo in four poses (tests `test_center_of_mass_matches_mujoco`) | 3: all four pass | 1: only the "стойка" (standing) pose passes |
+| `center_of_mass` matches MuJoCo in four poses (tests `test_center_of_mass_matches_mujoco`) | 3: all four pass | 1: of the four, only the `[стойка]` test (standing pose) passes |
 | `balanced_pose` makes the robot stand for 5 s for three arm angles (`test_balanced_pose_stands_alone`) | 6: 2 for each angle | 0: the robot falls |
 | Pose angles are inside the joint ranges (`test_pose_angles_are_inside_joint_ranges`) | condition: without it the pose earns no points | 0 |
+
+The test only passes or fails; it does not count points. The teacher awards the points in the table from the output of `tools/grade.py`.
 
 ??? note "Hint: the test fails with `NotImplementedError`"
 

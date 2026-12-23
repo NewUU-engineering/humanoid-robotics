@@ -12,6 +12,7 @@ CODE_FILES = [
     "lessons/03-pd-control/assignment.py",
     "lessons/06-balance/assignment.py",
     "lessons/06-balance/practice.ipynb",
+    "lessons/06-balance/practice.en.ipynb",
     "src/g1course/model.py",
     "tools/grade.py",
 ]
