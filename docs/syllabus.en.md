@@ -20,7 +20,7 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 | 3 | [Joint control and the PD controller](lessons/03-pd-control.md) |
 | 4 | Forward and inverse kinematics of the arm |
 | 5 | Smooth motions and trajectories |
-| 6 | Centre of mass and balance |
+| 6 | [Centre of mass and balance](lessons/06-balance.md) |
 | 7 | Running a ready-made walking controller |
 | — | Final project |
 
