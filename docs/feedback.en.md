@@ -13,6 +13,7 @@ every lesson.
 - What was unclear or explained too briefly.
 - What could be cut because it was unnecessary or too easy.
 - How useful the lesson was, from 1 to 5.
+- Do you want to continue the course after this lesson: yes, probably yes, probably no, no.
 
 ## At the end of the course
 
