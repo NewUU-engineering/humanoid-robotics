@@ -17,7 +17,7 @@ The learning outcomes and how each is checked are on the page [“Learning outco
 | 2 | [Maths for the robot](lessons/02-math.md) |
 | 1 | [What a robot model is made of](lessons/01-model.md) |
 | 2 | Maths for the robot |
-| 3 | Joint control and the PD controller |
+| 3 | [Joint control and the PD controller](lessons/03-pd-control.md) |
 | 4 | Forward and inverse kinematics of the arm |
 | 5 | Smooth motions and trajectories |
 | 6 | Centre of mass and balance |
