@@ -151,6 +151,7 @@ plugins:
             "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
             "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
             "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
+            "Занятие 5. Плавные движения и траектории": "Lesson 5. Smooth motion and trajectories"
             Оценивание: Grading
             Входные требования: Prerequisites
             Инструкция для преподавателя: Instructor guide
@@ -185,6 +186,7 @@ nav:
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
   - "Занятие 2. Математика для робота": lessons/02-math.md
   - "Занятие 1. Из чего состоит модель робота": lessons/01-model.md
+  - "Занятие 5. Плавные движения и траектории": lessons/05-trajectories.md
   - "Отзывы студентов": feedback.md
   - "Оценивание": grading.md
   - "Входные требования": prerequisites.md
