@@ -1,6 +1,6 @@
 """Задание занятия 2: математика для робота.
 
-Допишите функции. Проверка: uv run python tools/grade.py 2 lessons/02-math/assignment.py
+Допишите функции. Проверка: python tools/grade.py 2 lessons/02-math/assignment.py
 Кватернион везде в порядке MuJoCo: (w, x, y, z). Углы в радианах.
 Использовать mujoco.mju_* и scipy нельзя: цель задания — написать расчёт самим.
 """
