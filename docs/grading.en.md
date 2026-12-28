@@ -59,7 +59,7 @@ another point. A solution tuned to the example will not pass.
 
 ## Final project and admission to the lab
 
-The final project brings together the skills from lessons 3–6. You submit code with
+The final project brings together the skills from lessons 3–5. You submit code with
 explanations, a video from the simulator and a short report. The robot must perform a sequence
 of poses without falling.
 

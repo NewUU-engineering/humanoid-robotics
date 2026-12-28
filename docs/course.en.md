@@ -16,4 +16,4 @@ After the course you will be able to:
 | 6 | Explain why the robot falls from where its centre of mass is relative to the feet | Lesson 6 | A pose in which the robot stands on its own |
 | 7 | Run a ready-made walking controller and change its input commands | Lesson 7 | Walking along a route |
 
-The final project checks outcomes 3–6 together.
+The final project checks outcomes 3–5 together.
