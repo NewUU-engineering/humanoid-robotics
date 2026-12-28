@@ -1,6 +1,6 @@
 """Автопроверка занятия 7: проведите робота по маршруту.
 
-Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец solutions/lesson07/.
+Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец из SOLUTIONS_DIR/lesson07/ (без SOLUTIONS_DIR тесты пропускаются).
 Нужны модель G1 (python lessons/00-setup/fetch_model.py) и политика ходьбы
 (python lessons/07-walking/fetch_policy.py), иначе тесты с симуляцией пропускаются.
 """
@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -29,7 +30,7 @@ ROUTES = {
 
 
 def load_solution():
-    path = os.environ.get("STUDENT_SOLUTION") or ROOT / "solutions" / "lesson07" / "assignment.py"
+    path = solution_path("lesson07/assignment.py")
     spec = importlib.util.spec_from_file_location("lesson07_solution", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

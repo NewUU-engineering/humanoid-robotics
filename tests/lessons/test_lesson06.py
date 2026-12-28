@@ -1,6 +1,6 @@
 """Автопроверка занятия 6: центр масс и поза, в которой G1 стоит без закрепления корпуса.
 
-Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец solutions/lesson06/.
+Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец из SOLUTIONS_DIR/lesson06/ (без SOLUTIONS_DIR тесты пропускаются).
 Нужна модель G1 (python lessons/00-setup/fetch_model.py), иначе тесты пропускаются.
 """
 
@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -31,7 +32,7 @@ COM_POSES = {
 
 
 def load_solution():
-    path = os.environ.get("STUDENT_SOLUTION") or ROOT / "solutions" / "lesson06" / "assignment.py"
+    path = solution_path("lesson06/assignment.py")
     spec = importlib.util.spec_from_file_location("lesson06_solution", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
