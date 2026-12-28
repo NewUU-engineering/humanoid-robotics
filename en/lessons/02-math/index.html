@@ -1,0 +1,1737 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Учебный курс для студентов 1–2 курса технических специальностей. Студенты по шагам, от простого к сложному, учатся работать с гуманоидным роботом вроде Unitree G1. Все упражнения выполняются в симуляторе на своём компьютере.">
+      
+      
+      
+        <link rel="canonical" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/02-math/">
+      
+      
+        <link rel="prev" href="../01-model/">
+      
+      
+        <link rel="next" href="../03-pd-control/">
+      
+      
+        
+          <link rel="alternate" href="../../../lessons/02-math/" hreflang="ru">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../../uz/lessons/02-math/" hreflang="uz">
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Lesson 2: maths for a robot - Курс по гуманоидной робототехнике</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/newuu.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-2-maths-for-a-robot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-header__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Курс по гуманоидной робототехнике
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lesson 2: maths for a robot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="newuu" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="newuu-dark" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../lessons/02-math/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../uz/lessons/02-math/" hreflang="uz" class="md-select__link">
+              O'zbekcha
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-nav__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Курс по гуманоидной робототехнике
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humanoid Robotics Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning outcomes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Student feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lessons
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 0: installing MuJoCo and the first G1 launch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 1: what a robot model is made of
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 2: maths for a robot
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 2: maths for a robot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-will-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you will learn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vectors-and-coordinate-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vectors and coordinate systems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position-and-orientation-of-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Position and orientation of a link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#angles-and-rotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Angles and rotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quaternion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quaternion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignment-maths-on-g1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignment: maths on G1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-pd-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 3: joint control and the PD controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-kinematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 4: forward and inverse kinematics of the arm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-trajectories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 5: smooth motion and trajectories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 6: center of mass and balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-walking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 7: running a ready-made walking controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-final-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-will-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you will learn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vectors-and-coordinate-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vectors and coordinate systems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#position-and-orientation-of-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Position and orientation of a link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#angles-and-rotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Angles and rotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quaternion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quaternion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignment-maths-on-g1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignment: maths on G1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Humanoid Robotics Course
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../00-setup/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Lessons
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/NewUU-engineering/humanoid-robotics/edit/main/docs/lessons/02-math.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="lesson-2-maths-for-a-robot">Lesson 2: maths for a robot<a class="headerlink" href="#lesson-2-maths-for-a-robot" title="Permanent link">&para;</a></h1>
+<h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
+<p>You want G1's hand to touch a cube lying "30 cm in front of the robot, at table height". The camera reports the cube in its
+own coordinate system. The robot's pelvis is rotated and is not at the world origin. The elbow is bent by 60°. Until you can
+convert coordinates from one system to another and read the rotations MuJoCo uses to describe every link, every such task turns
+into guessing signs.</p>
+<p>This lesson has exactly as much maths as the next lessons need: vectors, coordinate systems, angles and quaternions. You don't
+study matrix algebra or rotation theory. You get working techniques and check them on the G1 model.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="headerlink" href="#what-you-will-learn" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Explain how the world coordinate system differs from a link's coordinate system.</li>
+<li>Find the position and orientation of any G1 link in <code>data.xpos</code> and <code>data.xquat</code>.</li>
+<li>Convert a point from a link's frame to the world frame and back.</li>
+<li>Build a quaternion from an axis and an angle and rotate a vector with it.</li>
+<li>Read a quaternion <code>(w, x, y, z)</code>: find the rotation angle and axis.</li>
+<li>Explain how a joint angle changes a link's orientation.</li>
+</ul>
+<h2 id="time">Time<a class="headerlink" href="#time" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>≈ 40 min</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>≈ 60 min</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>≈ 90 min</td>
+</tr>
+<tr>
+<td>Check yourself</td>
+<td>≈ 20 min</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>≈ 3.5 h</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../../syllabus/">syllabus</a> allows 4 h for this lesson: half an hour is spare. We will refine the real time after the pilot group.</p>
+<h2 id="vectors-and-coordinate-systems">Vectors and coordinate systems<a class="headerlink" href="#vectors-and-coordinate-systems" title="Permanent link">&para;</a></h2>
+<p>Start with an example. In the G1 model the pelvis (<code>pelvis</code>) stands at the point <code>(0, 0, 0.79)</code>: numbers in metres, in the
+order <code>x</code>, <code>y</code>, <code>z</code>. Three numbers with a length and a direction are a <strong>vector</strong>. The length of <code>(x, y, z)</code> is
+<code>√(x² + y² + z²)</code>. The difference of two points is a vector from one to the other, and the distance between the points is the
+length of that vector.</p>
+<p>But "(0, 0, 0.79)" means something only together with the question "relative to what?". The answer is a <strong>coordinate system</strong>:
+an origin and three axes. MuJoCo has two kinds.</p>
+<ul>
+<li>The <strong>world frame</strong> is one for the whole scene. Its origin is on the floor, the <code>z</code> axis points up, and gravity acts along
+  <code>-z</code> (in the model it is <code>(0, 0, -9.81)</code> m/s²).</li>
+<li>The <strong>local frame of a link</strong> (<code>body</code>) belongs to each link. Its origin is at the link's attachment point, and its axes
+  rotate with the link. When the elbow bends, the forearm's frame moves and turns together with the hand.</li>
+</ul>
+<p>The point <code>(0.1, 0, 0)</code> in the hand frame is "10 cm forward along the hand's <code>x</code> axis". In the world frame it has other
+coordinates, and they change when the robot moves its arm. You need to compute both.</p>
+<h2 id="position-and-orientation-of-a-link">Position and orientation of a link<a class="headerlink" href="#position-and-orientation-of-a-link" title="Permanent link">&para;</a></h2>
+<p>The state of a link in the world frame is two things:</p>
+<ul>
+<li><strong>position</strong>: a vector of three numbers, where the origin of the link's frame is;</li>
+<li><strong>orientation</strong>: a rotation, where the axes of the link's frame point.</li>
+</ul>
+<p>MuJoCo computes them when you call <code>mujoco.mj_forward(model, data)</code> and stores them in <code>data</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>Contents</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.xpos[i]</code></td>
+<td>position of link <code>i</code> in the world frame, m</td>
+<td>3 numbers</td>
+</tr>
+<tr>
+<td><code>data.xquat[i]</code></td>
+<td>orientation of link <code>i</code>, quaternion <code>(w, x, y, z)</code></td>
+<td>4 numbers</td>
+</tr>
+<tr>
+<td><code>data.xmat[i]</code></td>
+<td>the same orientation as a 3×3 matrix stored as 9 numbers</td>
+<td>9 numbers</td>
+</tr>
+</tbody>
+</table>
+<p>Get the index <code>i</code> by name: <code>mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "pelvis")</code>. Without <code>mj_forward</code>
+the arrays hold old values; this is a common mistake.</p>
+<h2 id="angles-and-rotations">Angles and rotations<a class="headerlink" href="#angles-and-rotations" title="Permanent link">&para;</a></h2>
+<p>Joint angles in <code>data.qpos</code> and all angles in MuJoCo are measured in <strong>radians</strong>: <code>180° = π ≈ 3.1416 rad</code>,
+<code>90° ≈ 1.5708 rad</code>. Conversion: <code>np.radians(degrees)</code> and <code>np.degrees(radians)</code>. G1's joint ranges in <code>model.jnt_range</code> are
+in radians too: the left elbow, for example, goes from <code>-1.0472</code> to <code>2.0944</code> rad, that is from −60° to 120°.</p>
+<p>The sign of an angle follows the right-hand rule: thumb along the joint axis, the other fingers show the positive direction.</p>
+<p>You need two kinds of rotations: around one axis, and a sequence of them. Rotations in space don't obey the school rule
+"swapping the terms doesn't change the sum". Example: take the vector <code>(0, 1, 0)</code>.</p>
+<ul>
+<li>Rotate by 90° about <code>x</code>, then by 90° about <code>z</code>: you get <code>(0, 0, 1)</code>.</li>
+<li>Rotate by 90° about <code>z</code>, then by 90° about <code>x</code>: you get <code>(-1, 0, 0)</code>.</li>
+</ul>
+<p>So the order of rotations always matters.</p>
+<h2 id="rotation-matrix">Rotation matrix<a class="headerlink" href="#rotation-matrix" title="Permanent link">&para;</a></h2>
+<p>A rotation is written as a 3×3 matrix. It has three properties you will use:</p>
+<ul>
+<li>the columns of the matrix are the axes of the rotated frame, written in the world frame;</li>
+<li>to rotate a vector, multiply it by the matrix: <code>R @ v</code>;</li>
+<li>the inverse rotation is the transposed matrix <code>R.T</code>, not a complicated computation.</li>
+</ul>
+<p>These give the conversion formulas. Let a link have position <code>p</code> and orientation matrix <code>R</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>world point = p + R @ local point
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>local point = R.T @ (world point − p)
+</span></code></pre></div>
+<p>The first formula rotates the point and then shifts it. The second does it in the reverse order.</p>
+<h2 id="quaternion">Quaternion<a class="headerlink" href="#quaternion" title="Permanent link">&para;</a></h2>
+<p>MuJoCo stores a rotation not only as a matrix but as a <strong>quaternion</strong>: four numbers <code>(w, x, y, z)</code>. It is shorter than a
+matrix, doesn't accumulate rounding errors, and is easy to build from an axis and an angle.</p>
+<p>A rotation by angle <code>θ</code> about an axis <code>n</code> (a vector of length 1) is:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>q = (cos(θ/2), sin(θ/2)·nx, sin(θ/2)·ny, sin(θ/2)·nz)
+</span></code></pre></div>
+<p>Example: a 90° rotation about the <code>z</code> axis is <code>(0.7071, 0, 0, 0.7071)</code>, because <code>cos 45° = sin 45° ≈ 0.7071</code>.</p>
+<p>What to remember:</p>
+<ul>
+<li><strong>The order is <code>(w, x, y, z)</code></strong>: <code>w</code> comes first. SciPy and ROS use <code>(x, y, z, w)</code>. If you mix them up, the rotation is
+  wrong and nothing reports an error.</li>
+<li>A rotation quaternion has length 1. "No rotation" is <code>(1, 0, 0, 0)</code>.</li>
+<li>Angle from a quaternion: <code>θ = 2·arccos(w)</code>. The axis points along <code>(x, y, z)</code>.</li>
+<li>Quaternions <code>q</code> and <code>−q</code> describe the same rotation.</li>
+<li>Rotating a vector <code>v</code> by a quaternion <code>q = (w, u)</code>, where <code>u = (x, y, z)</code>:
+  <code>v' = v + 2w·(u × v) + 2·u × (u × v)</code>. The sign <code>×</code> is the cross product, <code>np.cross</code>.</li>
+<li>The combined rotation "first <code>b</code>, then <code>a</code>" is the product <code>a·b</code> (in MuJoCo, <code>mujoco.mju_mulQuat</code>). The order matters again.</li>
+</ul>
+<p>MuJoCo has ready functions: <code>mju_rotVecQuat</code> rotates a vector, <code>mju_axisAngle2Quat</code> builds a quaternion from an axis and an
+angle, <code>mju_mulQuat</code> multiplies quaternions, <code>mju_negQuat</code> gives the inverse rotation.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">mj_forward first</p>
+<p>Link positions in <code>data</code> are updated only after <code>mujoco.mj_forward</code>. If you changed <code>data.qpos</code> and didn't call it,
+<code>xpos</code> and <code>xquat</code> still show the old pose.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">You need the G1 model</p>
+<p>The notebook loads G1 through <code>g1course.model.load_model</code>. If the model is missing, run
+<code>python lessons/00-setup/fetch_model.py</code> (lesson 0). The model comes from MuJoCo Menagerie at commit
+<code>0b8773ab17a2472e819ac366cd9f73d4df352435</code>.</p>
+</div>
+<p>Takes ≈ 60 min. Open the notebook <code>lessons/02-math/practice.en.ipynb</code> (<code>jupyter lab</code> or <code>jupyter notebook</code> from the repository
+root). Run the cells from top to bottom; the whole notebook runs in a few seconds on a laptop without a graphics card.</p>
+<ol>
+<li>Run the first cell: it loads G1 and puts it in the "standing" pose.
+   What you should get: the line <code>Links in the model: 31</code>.</li>
+<li>Run section 1 and read <code>xpos</code> and <code>xquat</code> of <code>pelvis</code>, the left elbow and the left hand.
+   What you should get: for <code>pelvis</code>, <code>xpos=[0. 0. 0.79]</code> and <code>xquat=[1. 0. 0. 0.]</code>, so the pelvis is at <code>(0, 0, 0.79)</code> m and
+   not rotated. For <code>left_wrist_yaw_link</code> the position is close to <code>[-0.017 0.2218 0.7209]</code>.</li>
+<li>Run section 2: the <code>xmat</code> matrix and the hand axes.
+   What you should get: three axis vectors and an identity matrix in <code>R @ R.T</code>, so the hand axes are perpendicular and have length 1.</li>
+<li>Run section 3: the point <code>(0.1, 0, 0)</code> in the hand frame is converted to the world frame in three ways.
+   What you should get: <code>equal: True</code>, and a world point close to <code>[-0.0078 0.2419 0.6234]</code>.</li>
+<li>Run section 4: the reverse conversion and the hand position in the pelvis frame.
+   What you should get: <code>back in the wrist frame: [0.1 0. 0.]</code> and
+   <code>wrist origin in the pelvis frame: [-0.017 0.2218 -0.0691]</code>: the hand is 22 cm to the left and 7 cm below the pelvis.</li>
+<li>Run section 5: the left elbow bends by 0, 0.5 and 1 rad.
+   What you should get: three lines where the hand's <code>xpos</code> and <code>xquat</code> differ. Write down how the hand's height <code>z</code> changed (it falls from ≈ 0.86 to ≈ 0.73 m).</li>
+<li>Run section 6: the hand's quaternion is split into angle and axis.
+   What you should get: a rotation of about <code>69.5°</code>, a quaternion length of <code>1.0000</code>, and the rebuilt quaternion equals the original.</li>
+<li>In the section 5 cell, replace the joint <code>left_elbow_joint</code> with <code>left_shoulder_pitch_joint</code> and the value 0.5 with any value
+   in <code>model.jnt_range</code>, then rerun cells 5–6.
+   What you should get: the hand's position and quaternion changed, the quaternion length is still 1.</li>
+</ol>
+<p>To watch the robot in a window, set <code>SHOW_VIEWER = True</code> in the notebook. It is off by default so that the notebook can run
+without a user interface.</p>
+<h2 id="assignment-maths-on-g1">Assignment: maths on G1<a class="headerlink" href="#assignment-maths-on-g1" title="Permanent link">&para;</a></h2>
+<p>The assignment tests the points "Convert a point from a link's frame to the world frame and back" and "Build a quaternion
+from an axis and an angle and rotate a vector with it".</p>
+<p>Why: converting coordinates between frames is needed in every arm-control task. If you write it yourself and check it against
+MuJoCo, in lesson 4 you will know the mistake isn't here. Takes ≈ 90 min.</p>
+<p>Hand in two things:</p>
+<ol>
+<li>The file <code>lessons/02-math/assignment.py</code> with the functions written. You may not use <code>mujoco.mju_*</code> or SciPy in the solution:
+   write the computation yourself. NumPy and reading data from <code>data</code> are allowed.</li>
+<li>A table of seven numerical answers, three decimal places, in metres.</li>
+</ol>
+<p>Check your functions before handing in: <code>python tools/grade.py 2 lessons/02-math/assignment.py</code>. The test checks more than the
+examples in the text: it uses another link and other angles.</p>
+<p>Get the answers by calling your functions:</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Quaternion of a 90° rotation about the <code>y</code> axis</td>
+<td>4 numbers <code>(w, x, y, z)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Where this rotation sends the vector <code>(1, 0, 0)</code></td>
+<td>3 numbers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>World coordinates of the point <code>(1, 0, 0)</code> in a frame with origin <code>(1, 2, 3)</code> rotated by 90° about <code>z</code></td>
+<td>3 numbers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>World coordinates of <code>right_ankle_pitch_link</code> when, in the "standing" pose, <code>right_knee_joint</code> = 1.2 rad</td>
+<td>3 numbers</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Distance between the origins of <code>left_wrist_yaw_link</code> and <code>right_wrist_yaw_link</code> in the "standing" pose, m</td>
+<td>1 number</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Origin of <code>left_wrist_yaw_link</code> in the <code>pelvis</code> frame when <code>left_elbow_joint</code> = 1 rad</td>
+<td>3 numbers</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The point <code>(0.1, 0, 0)</code> from the <code>left_wrist_yaw_link</code> frame in the <code>pelvis</code> frame when <code>left_elbow_joint</code> = 1 rad</td>
+<td>3 numbers</td>
+</tr>
+</tbody>
+</table>
+<p>The "standing" pose is keyframe 0 of the model (<code>mujoco.mj_resetDataKeyframe(model, data, 0)</code>). Set an angle by writing to
+<code>data.qpos[model.jnt_qposadr[joint_id]]</code>, then call <code>mujoco.mj_forward</code>.</p>
+<p>Grading criteria (the assignment is worth 8 points in the <a href="../../grading/">grading</a>):</p>
+<table>
+<thead>
+<tr>
+<th>What we check</th>
+<th>Full marks</th>
+<th>Partial marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functions in <code>assignment.py</code></td>
+<td>4: <code>python tools/grade.py 2 …</code> passes all 5 checks</td>
+<td>2: only the pure-maths checks pass (quaternion, rotation, point conversion) and the G1 functions don't; 0: the test doesn't run</td>
+</tr>
+<tr>
+<td>Answers 1–3 (pure maths)</td>
+<td>2: all three correct within 0.001</td>
+<td>1: two of three correct</td>
+</tr>
+<tr>
+<td>Answers 4–7 (G1 model)</td>
+<td>2: all four correct within 0.001</td>
+<td>1: three of four correct, or all four but in the wrong frame (world instead of local)</td>
+</tr>
+</tbody>
+</table>
+<p>The sample solution with answers is kept by the instructor and is not shown to students before grading.</p>
+<details class="note">
+<summary>Hint: answer 2 isn't what you expect</summary>
+<p>Check the quaternion order. In MuJoCo <code>w</code> comes first. For 90° about <code>y</code> you should get <code>(0.7071, 0, 0.7071, 0)</code>,
+and the <code>x</code> axis goes to <code>-z</code>.</p>
+</details>
+<details class="note">
+<summary>Hint: answers 4–7 don't change when you change the angle</summary>
+<p>You didn't call <code>mujoco.mj_forward</code> after writing to <code>data.qpos</code>, or you wrote the angle to the wrong address: in G1 the joint
+index and the index of its angle in <code>qpos</code> differ, because <code>qpos</code> starts with 7 numbers for the free-floating base.</p>
+</details>
+<details class="note">
+<summary>Hint: conversion to the local frame gives strange numbers</summary>
+<p>To go from the world to a link, first subtract the link's position, then rotate by the <strong>inverse</strong> rotation.
+For a quaternion the inverse rotation is <code>(w, −x, −y, −z)</code>.</p>
+</details>
+<h2 id="check-yourself">Check yourself<a class="headerlink" href="#check-yourself" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Which rotation is the quaternion <code>(0.7071, 0, 0, 0.7071)</code>?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>An angle of <code>2·arccos(0.7071) = 90°</code> about the axis <code>(0, 0, 1)</code>, that is about <code>z</code>. The order is <code>(w, x, y, z)</code>: <code>w</code> is first.</p>
+</details>
+</li>
+<li>
+<p>The pelvis is at <code>(0, 0, 0.79)</code> and not rotated. What are the world coordinates of the point <code>(0.1, 0, 0)</code> in the pelvis frame?</p>
+<details class="note">
+<summary>Answer</summary>
+<p><code>(0.1, 0, 0.79)</code>. There is no rotation (<code>R</code> is the identity), so just add the pelvis position.</p>
+</details>
+</li>
+<li>
+<p>You rotated the vector <code>(0, 1, 0)</code> by 90° about <code>z</code>, then by 90° about <code>x</code>. What did you get, and does the result change
+   if you swap the rotations?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>After the first rotation <code>(-1, 0, 0)</code>, and the second leaves it at <code>(-1, 0, 0)</code>. If you rotate about <code>x</code> first and then about <code>z</code>,
+you get <code>(0, 0, 1)</code>. The result changed: rotations in space don't commute.</p>
+</details>
+</li>
+<li>
+<p>You wrote a new elbow angle to <code>data.qpos</code>, but the hand's <code>data.xpos</code> didn't change. What did you forget?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>The call <code>mujoco.mj_forward(model, data)</code>. Only it (or a simulation step) recomputes link positions.</p>
+</details>
+</li>
+<li>
+<p>Why must a quaternion have length 1, and how do you check it?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>The rotation formulas are correct only for a unit quaternion: otherwise the vector is also stretched. Check:
+<code>np.linalg.norm(q)</code> must equal 1 up to rounding error.</p>
+</details>
+</li>
+<li>
+<p>What is the inverse of a rotation matrix <code>R</code>?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>The transpose <code>R.T</code>. That is why you can go from the world to a link's frame as <code>R.T @ (point − position)</code>.</p>
+</details>
+</li>
+</ol>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You tell the world frame from a link's frame and know where <code>data</code> holds a link's position and orientation.</li>
+<li>You convert a point from a link's frame to the world frame and back with <code>p + R @ v</code> and <code>R.T @ (w − p)</code>.</li>
+<li>You build a quaternion <code>(w, x, y, z)</code> from an axis and an angle and read its angle and axis.</li>
+<li>You know that the order of rotations matters and that MuJoCo angles are in radians.</li>
+<li>You checked your formulas on the G1 model with the <code>tools/grade.py</code> test.</li>
+</ul>
+<h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://mujoco.readthedocs.io/en/stable/computation/index.html">MuJoCo documentation: computation, frames and quaternions</a></li>
+<li><a href="https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html">MuJoCo API reference: <code>mju_*</code> functions</a></li>
+</ul>
+<p>Tell us how it went in the <a href="../../feedback/">lesson feedback</a>: especially where you got stuck.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../01-model/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lesson 1: what a robot model is made of">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lesson 1: what a robot model is made of
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03-pd-control/" class="md-footer__link md-footer__link--next" aria-label="Next: Lesson 3: joint control and the PD controller">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Lesson 3: joint control and the PD controller
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <a class="nu-footer-logo" href="https://newuu.uz" target="_blank" rel="noopener"
+     aria-label="New Uzbekistan University">
+    <img src="../../../assets/newuu-logo-light.svg" alt="New Uzbekistan University">
+  </a>
+  
+    <div class="md-copyright__highlight">
+      CC BY 4.0 · School of Engineering, New Uzbekistan University
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NewUU-engineering" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.path", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "content.tooltips", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

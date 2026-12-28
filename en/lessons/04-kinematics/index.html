@@ -1,0 +1,1550 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Учебный курс для студентов 1–2 курса технических специальностей. Студенты по шагам, от простого к сложному, учатся работать с гуманоидным роботом вроде Unitree G1. Все упражнения выполняются в симуляторе на своём компьютере.">
+      
+      
+      
+        <link rel="canonical" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/04-kinematics/">
+      
+      
+        <link rel="prev" href="../03-pd-control/">
+      
+      
+        <link rel="next" href="../05-trajectories/">
+      
+      
+        
+          <link rel="alternate" href="../../../lessons/04-kinematics/" hreflang="ru">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../../uz/lessons/04-kinematics/" hreflang="uz">
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Lesson 4: forward and inverse kinematics of the arm - Курс по гуманоидной робототехнике</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/newuu.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lesson-4-forward-and-inverse-kinematics-of-the-arm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-header__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Курс по гуманоидной робототехнике
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lesson 4: forward and inverse kinematics of the arm
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="newuu" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="newuu-dark" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../lessons/04-kinematics/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../uz/lessons/04-kinematics/" hreflang="uz" class="md-select__link">
+              O'zbekcha
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-nav__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Курс по гуманоидной робототехнике
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humanoid Robotics Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning outcomes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Student feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lessons
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 0: installing MuJoCo and the first G1 launch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 1: what a robot model is made of
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 2: maths for a robot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-pd-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 3: joint control and the PD controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 4: forward and inverse kinematics of the arm
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 4: forward and inverse kinematics of the arm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-will-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you will learn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-hand-is-forward-kinematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the hand is: forward kinematics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-jacobian-how-an-angle-moves-the-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Jacobian: how an angle moves the hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-kinematics-by-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse kinematics by iteration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignment-bring-the-hand-to-a-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignment: bring the hand to a point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-trajectories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 5: smooth motion and trajectories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 6: center of mass and balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-walking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 7: running a ready-made walking controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-final-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-will-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you will learn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-hand-is-forward-kinematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the hand is: forward kinematics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-jacobian-how-an-angle-moves-the-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Jacobian: how an angle moves the hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-kinematics-by-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse kinematics by iteration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignment-bring-the-hand-to-a-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignment: bring the hand to a point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Humanoid Robotics Course
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../00-setup/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Lessons
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/NewUU-engineering/humanoid-robotics/edit/main/docs/lessons/04-kinematics.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="lesson-4-forward-and-inverse-kinematics-of-the-arm">Lesson 4: forward and inverse kinematics of the arm<a class="headerlink" href="#lesson-4-forward-and-inverse-kinematics-of-the-arm" title="Permanent link">&para;</a></h1>
+<h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
+<p>A robot has to pick up a glass. The camera knows where the glass is: 30 cm ahead, 20 cm to the left, 1 m above the floor.
+But the only thing you can control is joint angles: shoulder, another shoulder joint, yet another, elbow. Which angles put
+the hand exactly at that point? Guessing is hopeless: the G1 arm has four main joints and thousands of angle combinations.</p>
+<p>In this lesson you solve the problem in both directions. First you compute where the hand ends up for given angles
+(<strong>forward kinematics</strong>). Then the other way round: you find the angles that put the hand at a given point (<strong>inverse
+kinematics</strong>). The poses from lesson 3 can now be given not by angles but by a point to reach for.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="headerlink" href="#what-you-will-learn" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Compute the position of the G1 hand from the chain of joints and check it against MuJoCo data.</li>
+<li>Explain what the Jacobian shows and where <code>mj_jacBody</code> gets it from.</li>
+<li>Write one iteration of numerical inverse kinematics: error, Jacobian step, clipping to joint ranges.</li>
+<li>Bring the hand to a given point with 1 cm accuracy and verify it with the autograder.</li>
+<li>Tell from the final distance that a point is unreachable, and explain why.</li>
+</ul>
+<h2 id="time">Time<a class="headerlink" href="#time" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>≈ 45 min</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>≈ 100 min</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>≈ 120 min</td>
+</tr>
+<tr>
+<td>Check yourself</td>
+<td>≈ 20 min</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>≈ 5 h</td>
+</tr>
+</tbody>
+</table>
+<p>This matches the estimate in the <a href="../../syllabus/">course syllabus</a>. We will refine the real time after a pilot group.</p>
+<h2 id="where-the-hand-is-forward-kinematics">Where the hand is: forward kinematics<a class="headerlink" href="#where-the-hand-is-forward-kinematics" title="Permanent link">&para;</a></h2>
+<p>An example first. You stretch your arm forward. The shoulder is 0.1 m to the side of the torso, the forearm is farther
+still. If you raise the shoulder by 30°, the whole arm with the hand turns around the shoulder joint. The hand's position is
+determined by a chain: each link sits relative to the previous one, and the joint between them rotates the next link.</p>
+<p>A <strong>link</strong> (a <code>body</code> in MuJoCo) is a rigid part of the robot. A <strong>link pose</strong> is a point <code>p</code> in the world frame and a
+rotation <code>R</code> (a 3×3 matrix, lesson 2). A link is attached to its parent at <code>body_pos</code> with rotation <code>body_quat</code>, and the joint
+adds a rotation by the angle <code>q</code> around the axis <code>jnt_axis</code>. To get the hand position, walk from the torso to the hand and do
+three things at each link:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p = p + R · body_pos          # moved to the origin of the link
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>R = R · R(body_quat)          # rotated with the link
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>R = R · R(axis, q)            # the joint itself rotated
+</span></code></pre></div>
+<p>That is forward kinematics. By "hand" in this lesson we mean the origin of the frame of the link <code>left_wrist_yaw_link</code>
+(or <code>right_wrist_yaw_link</code>): a point at the wrist. The G1 model in <code>scene.xml</code> has no separate hand point, and MuJoCo computes link
+positions itself: the array <code>data.xpos</code> after <code>mujoco.mj_forward(model, data)</code>. In the practice you will compare your
+calculation with <code>data.xpos</code>: they agree to about 10⁻¹⁶ m.</p>
+<p>The G1 arm has seven joints: <code>shoulder_pitch</code>, <code>shoulder_roll</code>, <code>shoulder_yaw</code>, <code>elbow</code>, <code>wrist_roll</code>, <code>wrist_pitch</code> and
+<code>wrist_yaw</code>, with the prefix <code>left_</code> or <code>right_</code> and the suffix <code>_joint</code>. Take angle ranges from the model, for example
+<code>model.joint("left_elbow_joint").range</code>.</p>
+<h2 id="the-jacobian-how-an-angle-moves-the-hand">The Jacobian: how an angle moves the hand<a class="headerlink" href="#the-jacobian-how-an-angle-moves-the-hand" title="Permanent link">&para;</a></h2>
+<p>An example: the elbow turned by 0.01 rad. The hand moved by about 0.184 m · 0.01 = 1.8 mm. Each joint has its own
+coefficient, and it depends on the pose. The <strong>Jacobian</strong> <code>J</code> is a table of these coefficients: rows are the x, y, z axes of the
+hand, columns are joints. For small angle changes <code>Δq</code> the hand displacement is</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Δp ≈ J · Δq
+</span></code></pre></div>
+<p>MuJoCo computes the Jacobian with <code>mujoco.mj_jacBody(model, data, jacp, jacr, body_id)</code>. The array <code>jacp</code> of size
+(3, <code>model.nv</code>) receives the position Jacobian. Its columns are numbered by <strong>degree-of-freedom addresses</strong> <code>model.jnt_dofadr</code>
+(like <code>qfrc_applied</code> in lesson 3), not by addresses in <code>qpos</code>. Pick the columns you need with <code>jacp[:, arm_joint_dofadrs]</code>.</p>
+<h2 id="inverse-kinematics-by-iteration">Inverse kinematics by iteration<a class="headerlink" href="#inverse-kinematics-by-iteration" title="Permanent link">&para;</a></h2>
+<p>Now the other way. The target point is <code>target</code>, the hand is now at <code>p</code>. The <strong>error</strong> is <code>e = target − p</code>. If <code>Δp = J · Δq</code> held
+exactly, we would solve <code>J · Δq = e</code>. But <code>J</code> is a 3×4 or 3×7 matrix, not a square one. We take a <strong>damped least squares</strong> step:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Δq = Jᵀ · (J · Jᵀ + λ² · I)⁻¹ · e
+</span></code></pre></div>
+<p>Here <code>λ</code> (damping, use 0.05) keeps the step from blowing up near singular poses, where the arm is stretched and some directions
+are unavailable. The Jacobian is valid only for small steps, so we repeat:</p>
+<ol>
+<li><code>mj_forward</code>, compute the error <code>e</code>. If <code>|e|</code> is below the tolerance <code>tol</code>, stop.</li>
+<li>Compute <code>J</code> and the step <code>Δq</code>. Limit each component of the step to 0.3 rad.</li>
+<li>Add <code>Δq</code> to the angles and <strong>clip</strong> the angles to the joint ranges <code>model.jnt_range</code> (<code>np.clip</code>).</li>
+<li>Go back to step 1, at most <code>max_iter</code> times.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Why not an exact formula</p>
+<p>Inverse kinematics has no single answer: for an arm with four joints and a point in space (3 numbers) there are infinitely
+many solutions, and for some points there are none. The numerical method finds one solution near the starting pose.</p>
+</div>
+<p>If the point is unreachable (farther than the outstretched arm), the method honestly runs into the joint limits, and the final
+distance stays large. That is the sign of unreachability: check "the hand was brought there" by the distance, not by the fact
+that the code finished.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Takes ≈ 100 min. Notebook: <code>lessons/04-kinematics/practice.en.ipynb</code>. You need the G1 model from lesson 0.</p>
+<div class="admonition warning">
+<p class="admonition-title">Run from the repository root and inside the <code>.venv</code> environment</p>
+<p>The notebook and the tests take the model from the path set in lesson 0. If <code>third_party/mujoco_menagerie</code> is missing, run <code>python lessons/00-setup/fetch_model.py</code>.</p>
+</div>
+<ol>
+<li>Open the notebook: <code>jupyter notebook lessons/04-kinematics/practice.en.ipynb</code>.
+   What you should get: the notebook "Lesson 4…" opens in the browser.</li>
+<li>Run the first two cells (Shift+Enter): imports and the <code>hand_by_hand</code> function.
+   What you should get: <code>arm joints: 7 | hand link: left_wrist_yaw_link</code> is printed, no window opens (<code>SHOW_VIEWER = False</code>).</li>
+<li>Run the "Comparing with MuJoCo" cell.
+   What you should get: a table of five poses; in each, "by hand" and "MuJoCo" match, the difference is below 10⁻¹⁰ m, and the "largest difference" line shows the same number.</li>
+<li>Run the Jacobian cell.
+   What you should get: for four joints, the Jacobian column from MuJoCo matches the numerical estimate (for the elbow, <code>[-0.01 0. -0.184]</code>).</li>
+<li>Run the inverse kinematics and plot cells.
+   What you should get: <code>iterations: 4</code>, final distance about 0.004 m (below the 0.005 m tolerance), a falling curve below the dashed tolerance line.</li>
+<li>Run the "Your own points" cell, then add the point <code>[0.3, 0.1, 1.0]</code> to the list and run it again.
+   What you should get: for the first two points the final distance is below 0.005 m; for <code>[1.0, 0.2, 1.05]</code> there are 500 iterations and a distance of about 0.63 m: the point is unreachable. For your own point, decide yourself whether it was reached and from which number you can tell.</li>
+<li>Optional: set <code>SHOW_VIEWER = True</code> and run the last cell.
+   What you should get: a window with G1, the left arm reaching for the point. On macOS run through <code>mjpython</code> instead of <code>python</code>.</li>
+</ol>
+<h2 id="assignment-bring-the-hand-to-a-point">Assignment: bring the hand to a point<a class="headerlink" href="#assignment-bring-the-hand-to-a-point" title="Permanent link">&para;</a></h2>
+<p>Covers the items "Write one iteration of numerical inverse kinematics…" and "Bring the hand to a given point with 1 cm accuracy…". Takes ≈ 120 min.</p>
+<p>Why: this is how you tell a robot where to reach, instead of which angles to set. You will need the function in lessons 5 and 6 and in the final project.</p>
+<p>Starter file: <code>lessons/04-kinematics/assignment.py</code>. Complete two functions in it.</p>
+<ol>
+<li><code>hand_position(model, data, body)</code> returns the position of the link <code>body</code> in the world frame (an array of 3 numbers, m) after <code>mj_forward</code>.</li>
+<li><code>solve_ik(model, data, target, joints, body, tol=0.005, max_iter=500)</code> brings the link <code>body</code> to the point <code>target</code> (m), changing only the angles of the joints in the list <code>joints</code> in <code>data.qpos</code>. It returns the distance from the link to the point at the end (m). The angles stay within the joint ranges. An unknown joint or link name raises <code>KeyError</code>.</li>
+</ol>
+<p>Example for self-checking: left arm, <code>joints = ["left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint"]</code>, <code>body = "left_wrist_yaw_link"</code>, <code>target = [0.3, 0.2, 1.05]</code>.</p>
+<p>Check your solution with your own command: <code>python tools/grade.py 4 lessons/04-kinematics/assignment.py</code>. The test uses other cases: the right arm, seven joints, a point built from other angles, an unreachable point. A solution tuned to the example will not pass.</p>
+<p>Submit: the <code>assignment.py</code> file and the full output of <code>tools/grade.py</code>.</p>
+<p>Grading criteria (the assignment is worth 12 points under <a href="../../grading/">grading</a>). The test <code>tests/lessons/test_lesson04.py</code> checks: hand position tolerance 0.01 m (1 cm), <code>tol = 0.005 m</code>, angles inside the joint ranges.</p>
+<table>
+<thead>
+<tr>
+<th>What we check</th>
+<th>Full score</th>
+<th>Partial score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hand_position</code> matches <code>data.xpos</code> after an angle change (<code>test_hand_position_matches_mujoco</code>)</td>
+<td>2: passes</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>solve_ik</code> brings the hand to a reachable point (4 cases in <code>test_solve_ik_reaches_reachable_target</code>, two of them near joint limits)</td>
+<td>6: 1.5 per case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Only the joints in <code>joints</code> change (<code>test_other_joints_do_not_move</code>)</td>
+<td>2: passes</td>
+<td>0</td>
+</tr>
+<tr>
+<td>An unreachable point gives a large distance and angles in range (<code>test_unreachable_target_is_reported_by_distance</code>)</td>
+<td>1: passes</td>
+<td>0</td>
+</tr>
+<tr>
+<td>An unknown joint raises <code>KeyError</code> (<code>test_unknown_joint_is_reported</code>)</td>
+<td>1: passes</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Hint: the test fails with <code>NotImplementedError</code></summary>
+<p>You did not replace <code>raise NotImplementedError(...)</code> with your code. Start with <code>hand_position</code>: you need <code>mj_forward</code> and a row of <code>data.xpos</code>.</p>
+</details>
+<details class="note">
+<summary>Hint: the hand moves away from the point or the angles became <code>nan</code></summary>
+<p>Check the sign of the error: <code>e = target − p</code>, not the other way round. If the step is too large, add the damping <code>λ = 0.05</code> and limit the step to 0.3 rad.</p>
+</details>
+<details class="note">
+<summary>Hint: the Jacobian has the wrong size or the wrong joints move</summary>
+<p>The columns of <code>jacp</code> are numbered by <code>model.jnt_dofadr</code>, and the angles in <code>data.qpos</code> by <code>model.jnt_qposadr</code>. These are different arrays; do not mix them up.</p>
+</details>
+<h2 id="check-yourself">Check yourself<a class="headerlink" href="#check-yourself" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>What does the Jacobian column for the elbow show?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>How the hand moves (in x, y, z) for a small change of the elbow angle by 1 rad, with the other angles as they are now. For a small <code>Δq</code> the displacement is <code>J · Δq</code>.</p>
+</details>
+</li>
+<li>
+<p>Why is inverse kinematics solved by iteration rather than in one step?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>The Jacobian is valid only near the current pose: after a move the arm is in another pose and the coefficients change. So the step is repeated until the error is below the tolerance.</p>
+</details>
+</li>
+<li>
+<p>Why does the step contain the term <code>λ² · I</code>?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>Near singular poses (for example, a stretched arm) the matrix <code>J · Jᵀ</code> is almost degenerate and the step becomes huge. Damping bounds it at the cost of slightly slower convergence.</p>
+</details>
+</li>
+<li>
+<p><code>solve_ik</code> finished without errors. Is that enough to say the hand is at the point?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>No. For an unreachable point the function also finishes, but with a large final distance. Check the result by the returned distance (or by <code>data.xpos</code>) and compare it with the tolerance.</p>
+</details>
+</li>
+<li>
+<p>Your manual hand position differs from <code>data.xpos</code> by 0.3 m. What do you check first?</p>
+<details class="note">
+<summary>Answer</summary>
+<p>The order of transformations: first move by <code>body_pos</code>, then rotate by <code>body_quat</code>, then by the joint angle. Also whether <code>mj_forward</code> was called before reading <code>data.xpos</code>.</p>
+</details>
+</li>
+</ol>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You compute the hand position from the chain of joints and check it against MuJoCo.</li>
+<li>You explain that the Jacobian links small angle changes to hand displacement.</li>
+<li>You write numerical inverse kinematics: error, a damped Jacobian step, clipping angles to ranges.</li>
+<li>You bring the hand to a point with 1 cm accuracy and verify the solution with the autograder.</li>
+<li>You recognise an unreachable point by the large final distance.</li>
+</ul>
+<p>Tell us how it went in the <a href="../../feedback/">feedback form</a>: where you got stuck matters most.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-pd-control/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lesson 3: joint control and the PD controller">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lesson 3: joint control and the PD controller
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-trajectories/" class="md-footer__link md-footer__link--next" aria-label="Next: Lesson 5: smooth motion and trajectories">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Lesson 5: smooth motion and trajectories
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <a class="nu-footer-logo" href="https://newuu.uz" target="_blank" rel="noopener"
+     aria-label="New Uzbekistan University">
+    <img src="../../../assets/newuu-logo-light.svg" alt="New Uzbekistan University">
+  </a>
+  
+    <div class="md-copyright__highlight">
+      CC BY 4.0 · School of Engineering, New Uzbekistan University
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NewUU-engineering" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.path", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "content.tooltips", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/course/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/course/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/course/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/course/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/feedback/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/feedback/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/grading/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/grading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/grading/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/grading/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/prerequisites/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/prerequisites/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/syllabus/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/syllabus/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/teacher/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/teacher/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/00-setup/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/00-setup/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/01-model/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/01-model/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/02-math/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/02-math/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/03-pd-control/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/03-pd-control/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/04-kinematics/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/04-kinematics/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/05-trajectories/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/05-trajectories/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/06-balance/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/06-balance/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/07-walking/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/07-walking/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/lessons/08-final-project/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/08-final-project/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/course/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/course/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/course/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/course/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/feedback/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/feedback/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/grading/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/grading/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/grading/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/grading/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/prerequisites/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/prerequisites/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/syllabus/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/syllabus/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/teacher/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/teacher/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/00-setup/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/00-setup/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/01-model/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/01-model/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/02-math/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/02-math/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/03-pd-control/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/03-pd-control/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/04-kinematics/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/04-kinematics/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/05-trajectories/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/05-trajectories/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/06-balance/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/06-balance/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/07-walking/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/07-walking/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/en/lessons/08-final-project/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/08-final-project/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/course/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/course/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/course/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/course/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/feedback/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/feedback/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/feedback/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/grading/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/grading/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/grading/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/grading/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/prerequisites/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/prerequisites/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/prerequisites/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/syllabus/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/syllabus/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/syllabus/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/teacher/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/teacher/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/teacher/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/00-setup/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/00-setup/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/00-setup/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/01-model/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/01-model/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/01-model/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/02-math/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/02-math/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/02-math/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/03-pd-control/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/03-pd-control/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/03-pd-control/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/04-kinematics/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/04-kinematics/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/04-kinematics/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/05-trajectories/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/05-trajectories/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/05-trajectories/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/06-balance/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/06-balance/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/06-balance/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/07-walking/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/07-walking/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/07-walking/"/>
+    </url>
+    <url>
+        <loc>https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/08-final-project/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="uz" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://newuu-engineering.github.io/humanoid-robotics/en/lessons/08-final-project/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://newuu-engineering.github.io/humanoid-robotics/lessons/08-final-project/"/>
+    </url>
+</urlset>

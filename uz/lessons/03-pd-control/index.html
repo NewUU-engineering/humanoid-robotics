@@ -1,0 +1,1548 @@
+
+<!doctype html>
+<html lang="uz" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Учебный курс для студентов 1–2 курса технических специальностей. Студенты по шагам, от простого к сложному, учатся работать с гуманоидным роботом вроде Unitree G1. Все упражнения выполняются в симуляторе на своём компьютере.">
+      
+      
+      
+        <link rel="canonical" href="https://newuu-engineering.github.io/humanoid-robotics/uz/lessons/03-pd-control/">
+      
+      
+        <link rel="prev" href="../02-math/">
+      
+      
+        <link rel="next" href="../04-kinematics/">
+      
+      
+        
+          <link rel="alternate" href="../../../lessons/03-pd-control/" hreflang="ru">
+        
+          <link rel="alternate" href="../../../en/lessons/03-pd-control/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="uz">
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>3-dars: bo'g'imlarni boshqarish va PD-regulyator - Курс по гуманоидной робототехнике</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/newuu.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-dars-bogimlarni-boshqarish-va-pd-regulyator" class="md-skip">
+          Tarkibga o'tish
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Sarlavha">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-header__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Курс по гуманоидной робототехнике
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3-dars: bo'g'imlarni boshqarish va PD-regulyator
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="newuu" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="newuu-dark" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Tilni tanlang">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../lessons/03-pd-control/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../en/lessons/03-pd-control/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="uz" class="md-select__link">
+              O'zbekcha
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Qidirish" placeholder="Qidirish" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Qidirish">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tozalash" aria-label="Tozalash" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Qidiruv ishga tushirilmoqda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Repozitoriyga o'tish" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigatsiya" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Курс по гуманоидной робототехнике" class="md-nav__button md-logo" aria-label="Курс по гуманоидной робототехнике" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Курс по гуманоидной робототехнике
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NewUU-engineering/humanoid-robotics" title="Repozitoriyga o'tish" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NewUU-engineering/humanoid-robotics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gumanoid robototexnika kursi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O'qish natijalari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Talabalar fikrlari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baholash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kirish talablari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kurs dasturi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O'qituvchi uchun qo'llanma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Darslar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Darslar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0-dars: MuJoCo'ni o'rnatish va G1'ning birinchi ishga tushirilishi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1-dars: robot modeli nimadan iborat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-dars: robot uchun matematika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-dars: bo'g'imlarni boshqarish va PD-regulyator
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-dars: bo'g'imlarni boshqarish va PD-regulyator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mundarija">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mundarija
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bu-sizga-nima-uchun-kerak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bu sizga nima uchun kerak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nimalarni-organasiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nimalarni o'rganasiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vaqt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vaqt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bogim-momentni-qanday-oladi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bo'g'im momentni qanday oladi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g1-momentni-qanday-qabul-qiladi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G1 momentni qanday qabul qiladi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amaliyot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaliyot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topshiriq-g1-ni-holatga-qoyish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topshiriq: G1 ni holatga qo'yish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ozingizni-tekshiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O'zingizni tekshiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xulosa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xulosa
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-kinematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4-dars: qo'lning to'g'ri va teskari kinematikasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-trajectories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5-dars: silliq harakatlar va trayektoriyalar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6-dars: massa markazi va muvozanat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-walking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7-dars: tayyor yurish kontrollerini ishga tushirish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-final-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yakuniy loyiha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Mundarija">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mundarija
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bu-sizga-nima-uchun-kerak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bu sizga nima uchun kerak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nimalarni-organasiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nimalarni o'rganasiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vaqt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vaqt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bogim-momentni-qanday-oladi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bo'g'im momentni qanday oladi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g1-momentni-qanday-qabul-qiladi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G1 momentni qanday qabul qiladi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amaliyot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaliyot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topshiriq-g1-ni-holatga-qoyish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topshiriq: G1 ni holatga qo'yish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ozingizni-tekshiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O'zingizni tekshiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xulosa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xulosa
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsiya" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Gumanoid robototexnika kursi
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../00-setup/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Darslar
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/NewUU-engineering/humanoid-robotics/edit/main/docs/lessons/03-pd-control.uz.md" title="Ushbu sahifani tahrirlash" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="3-dars-bogimlarni-boshqarish-va-pd-regulyator">3-dars: bo'g'imlarni boshqarish va PD-regulyator<a class="headerlink" href="#3-dars-bogimlarni-boshqarish-va-pd-regulyator" title="Permanent link">&para;</a></h1>
+<h2 id="bu-sizga-nima-uchun-kerak">Bu sizga nima uchun kerak<a class="headerlink" href="#bu-sizga-nima-uchun-kerak" title="Permanent link">&para;</a></h2>
+<p>Siz robot qo'liga 60° ga ko'tarilishni buyurib, qo'yib yubordingiz. Qo'l kerakli burchakka keldi, o'tib ketdi, orqaga
+chayqaldi va yana bir soniya qaltiradi. Boshqa safar u umuman yetib bormadi: o'z og'irligiga qarshi kuch yetmadi.
+Regulyatorsiz boshqaruv shunday ko'rinadi. Gumanoidning har qanday harakati, qo'l silkitishdan qadam tashlashgacha,
+bitta savolga keladi: bo'g'imga hozir qanday moment berish kerakki, u kerakli burchakka tez va chayqalmasdan yetib
+borsin.</p>
+<p>Bu darsda shu savolga javob beradigan regulyatorni o'zingiz yozasiz, uning koeffitsiyentlari nima qilishini
+grafiklarda ko'rasiz va G1 ni berilgan holatga qo'yasiz. Kursda keyin (4–6-darslar) qo'llar va tanani harakatlantirasiz,
+ularning ostida esa doim shunday regulyator ishlab turadi.</p>
+<h2 id="nimalarni-organasiz">Nimalarni o'rganasiz<a class="headerlink" href="#nimalarni-organasiz" title="Permanent link">&para;</a></h2>
+<ul>
+<li>PD-regulyator yozish: burchak, tezlik va maqsad bo'yicha moment qaytaradigan funksiya.</li>
+<li><code>kp</code> va <code>kd</code> koeffitsiyentlari nima qilishini tushuntirish.</li>
+<li>Burchak grafigi bo'yicha uch rejimni solishtirish: juda sust, tebranuvchi va yaxshi sozlangan regulyator.</li>
+<li><code>kp</code> va <code>kd</code> ni shunday tanlashki, bo'g'im maqsadga 0,05 rad dan kam xato bilan chiqsin.</li>
+<li>Tana mahkamlangan holda G1 ni berilgan holatga qo'yadigan funksiya yozish.</li>
+<li>Og'irlik kuchi ta'sirida burchakda qoladigan xato sababini topish.</li>
+</ul>
+<h2 id="vaqt">Vaqt<a class="headerlink" href="#vaqt" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Qism</th>
+<th>Vaqt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>≈ 40 daq</td>
+</tr>
+<tr>
+<td>Amaliyot</td>
+<td>≈ 120 daq</td>
+</tr>
+<tr>
+<td>Topshiriq</td>
+<td>≈ 120 daq</td>
+</tr>
+<tr>
+<td>O'zingizni tekshiring</td>
+<td>≈ 20 daq</td>
+</tr>
+<tr>
+<td>Jami</td>
+<td>≈ 5 soat</td>
+</tr>
+</tbody>
+</table>
+<p>Bu <a href="../../syllabus/">kurs dasturidagi</a> baho bilan mos keladi. Haqiqiy vaqtni sinov guruhidan keyin aniqlaymiz.</p>
+<h2 id="bogim-momentni-qanday-oladi">Bo'g'im momentni qanday oladi<a class="headerlink" href="#bogim-momentni-qanday-oladi" title="Permanent link">&para;</a></h2>
+<p>Avval misol. Siz prujinali yopgichli eshikni ushlab turibsiz. Eshik 90° ochiq bo'lib, 0° kerak bo'lsa, yopgich uni
+10° ochiq holatdagidan kuchliroq bosadi. Regulyatorning <strong>proporsional</strong> qismi shunday ishlaydi. Lekin ostonaga tez
+uchib borayotgan eshik gursillab yopiladi. Yaxshi yopgich eshikni qanchalik tez harakatlansa, shunchalik kuchli
+tormozlaydi. Bu <strong>differensial</strong> qism.</p>
+<p>Endi aniqroq. <strong>Moment</strong> (nyuton-metr, N·m) — bo'g'im o'qi atrofidagi «burash kuchi». <strong>Burchak</strong> <code>q</code> radianlarda (rad)
+o'lchanadi: 1 rad ≈ 57°, π rad = 180°. <strong>Tezlik</strong> <code>dq</code> — burchak tezligi, rad/s. <strong>Maqsad</strong> <code>q_target</code> — yetib borish
+kerak bo'lgan burchak.</p>
+<p>PD-regulyator (P — proporsional, D — differensial) <code>τ</code> momentni quyidagicha hisoblaydi:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>τ = kp · (q_target − q) + kd · (dq_target − dq)
+</span></code></pre></div>
+<ul>
+<li><code>kp</code> regulyator maqsad tomon qanchalik kuchli tortishini belgilaydi. Birligi: N·m/rad.</li>
+<li><code>kd</code> tormozlashni belgilaydi. Birligi: N·m·s/rad. Maqsad joyida tursa, <code>dq_target = 0</code> va ikkinchi qavs <code>−kd · dq</code>
+  ga aylanadi: bo'g'im qanchalik tez harakatlansa, shunchalik kuchli tormozlanadi.</li>
+</ul>
+<p>Turli qiymatlarda nima bo'lishini amaliyotda grafiklarda ko'rasiz. Oldindan, oddiy qilib aytganda:</p>
+<table>
+<thead>
+<tr>
+<th>Sozlama</th>
+<th>Grafikda nima ko'rinadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kp</code> kichik</td>
+<td>Bo'g'im maqsad tomon sekin sudraladi va yetib bormasligi mumkin</td>
+</tr>
+<tr>
+<td><code>kp</code> katta, <code>kd = 0</code></td>
+<td>Bo'g'im maqsaddan o'tib ketadi va chayqaladi</td>
+</tr>
+<tr>
+<td><code>kp</code> katta, <code>kd</code> me'yorida</td>
+<td>Maqsadga tez va silliq yetib keladi</td>
+</tr>
+<tr>
+<td><code>kd</code> juda katta</td>
+<td>Bo'g'im «botqoqqa botadi» va maqsad tomon uzoq boradi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Nega burchak maqsadga butunlay yetmaydi</p>
+<p>Og'irlik kuchi bo'g'inlarni pastga tortadi. Regulyator faqat xato bo'lganda moment hosil qiladi, shuning uchun
+tinch holatda <code>q_target − q</code> ning kichik xatosi qoladi, shu xatoda regulyator momenti og'irlikni muvozanatlaydi.
+<code>kp</code> qanchalik katta bo'lsa, bu qoldiq xato shunchalik kichik.</p>
+</div>
+<h2 id="g1-momentni-qanday-qabul-qiladi">G1 momentni qanday qabul qiladi<a class="headerlink" href="#g1-momentni-qanday-qabul-qiladi" title="Permanent link">&para;</a></h2>
+<p>MuJoCo Menagerie dagi G1 modelida har bir bo'g'imning o'z pozitsion turdagi yuritmasi bor: unda allaqachon o'rnatilgan
+PD-regulyator bor (kuchaytirish 500 N·m/rad). Biz o'zimizniki yozmoqchimiz, shuning uchun bu darsda o'rnatilgan
+regulyator o'chirilgan. Buni <code>g1course.control</code> paketidagi tayyor <code>torque_mode(model)</code> funksiyasi qiladi: u
+yuritmalar kuchaytirishini nolga tushiradi, to'qnashuvlarni o'chiradi (robot osma ustida «osilib» turadi va oyoqlari
+polga tiralmaydi) va tanani joyida turishi uchun juda og'ir qiladi. Momentni o'zingiz <code>data.qfrc_applied</code> orqali
+berasiz: bu MuJoCo keyingi qadamda bo'g'imlarga qo'shadigan kuchlar va momentlar massivi. U bo'g'imning erkinlik
+darajasi manzili (<code>dofadr</code>) bilan indekslanadi, uni <code>qpos</code> dagi burchak manzili bilan adashtirmang.</p>
+<p>Boshqa tayyor yordamchilar:</p>
+<ul>
+<li><code>hinge_joints(model)</code> <code>{bo'g'im nomi: (data.qpos dagi manzil, data.qvel dagi manzil, moment chegarasi)}</code> lug'atini qaytaradi. Moment chegarasi bo'g'im yuritmasidan olinadi (yelkada 25 N·m, tizzada 139 N·m).</li>
+<li><code>step_with_pinned_base(model, data, base)</code> simulyatsiyaning bir qadamini bajaradi va tanani <code>base</code> holatiga qaytaradi.</li>
+</ul>
+<p>Bu modelda G1 ning 29 ta sharnirli bo'g'imi (har biri uchun <code>qpos</code> da burchak va <code>qvel</code> da tezlik) va tananing bitta erkin
+birikmasi bor. Simulyatsiya qadami — 0,002 s.</p>
+<div class="admonition warning">
+<p class="admonition-title">Juda katta kd simulyatsiyani buzadi</p>
+<p>Yengil bo'g'imlarning (bilaklar) inersiyasi kichik. Agar <code>kd · 0,002 s</code> bo'g'im inersiyasining ikkilanganidan katta
+bo'lsa, hisob uzoqlashib ketadi: burchaklar <code>nan</code> bo'ladi, robot «portlaydi». Unda <code>kd</code> ni kamaytiring. Dars
+testlarida <code>kp = 200</code>, <code>kd = 8</code> ishlatiladi: G1 ning barcha bo'g'imlarida bu barqaror.</p>
+</div>
+<h2 id="amaliyot">Amaliyot<a class="headerlink" href="#amaliyot" title="Permanent link">&para;</a></h2>
+<p>≈ 120 daqiqa oladi. Daftar: <code>lessons/03-pd-control/practice.ipynb</code>. 0-darsdagi G1 modeli kerak.</p>
+<div class="admonition warning">
+<p class="admonition-title">Repozitoriy ildizidan va <code>.venv</code> muhitida ishga tushiring</p>
+<p>Daftar va testlar modelni 0-darsdagi yo'l bo'yicha oladi. Agar <code>third_party/mujoco_menagerie</code> bo'lmasa, <code>python lessons/00-setup/fetch_model.py</code> ni bajaring.</p>
+</div>
+<ol>
+<li>Daftarni oching: <code>jupyter notebook lessons/03-pd-control/practice.ipynb</code>.
+   Nima chiqishi kerak: brauzerda «Занятие 3. PD-регулятор…» daftari ochildi.</li>
+<li>1–3-kataklarni tartib bilan ishga tushiring (Shift+Enter): importlar, <code>pd_control</code> funksiyasi, <code>simulate</code> funksiyasi.
+   Nima chiqishi kerak: kataklar xatosiz bajarildi, <code>SHOW_VIEWER = False</code>, oyna ochilmaydi.</li>
+<li>«при разных коэффициентах» grafikli katakni ishga tushiring.
+   Nima chiqishi kerak: to'rtta egri chiziq va 1,0 rad maqsadning punktir chizig'i bor grafik. «хороший» egri chiziq maqsadga otilishsiz tez chiqadi, «нет D» maqsaddan 0,5 rad ga o'tib ketadi va chayqaladi, «слабый P» yetib bormaydi.</li>
+<li>Sonlar katagini ishga tushiring.
+   Nima chiqishi kerak: «yaxshi» regulyator uchun maqsaddan oshib ketish 0,02 rad dan kam, ±0,05 rad yo'lagiga kirish vaqti taxminan 0,2 s.</li>
+<li>«Свои коэффициенты» katagida <code>my_kp</code> va <code>my_kd</code> ni shunday tanlangki, oxirgi xato 0,05 rad dan kam, oshib ketish esa 0,1 rad dan kam bo'lsin.
+   Nima chiqishi kerak: sezilarli chayqalishsiz grafik va moduli 0,05 dan kichik son bilan <code>ошибка в конце, рад:</code> qatori.</li>
+<li>Birinchi katakda bo'g'imni o'zgartiring: <code>JOINT = "left_shoulder_pitch_joint"</code>, <code>TARGET = -1.0</code> va 1, 3 va 4-kataklarni qayta ishga tushiring (grafiklar va sonlar).
+   Nima chiqishi kerak: boshqa bo'g'imning grafiklari; «слабый P» egri chizig'ida qo'l og'irligi tufayli sezilarli xato qoladi.</li>
+<li>Xohlasangiz: <code>SHOW_VIEWER = True</code> qiling va oxirgi katakni ishga tushiring.
+   Nima chiqishi kerak: G1 bor oyna, chap tirsak bukiladi. macOS da <code>python</code> o'rniga <code>mjpython</code> orqali ishga tushiring.</li>
+</ol>
+<h2 id="topshiriq-g1-ni-holatga-qoyish">Topshiriq: G1 ni holatga qo'yish<a class="headerlink" href="#topshiriq-g1-ni-holatga-qoyish" title="Permanent link">&para;</a></h2>
+<p>«PD-regulyator yozish…» va «Tana mahkamlangan holda G1 ni berilgan holatga qo'yadigan funksiya yozish» bandlarini
+tekshiradi. ≈ 120 daqiqa oladi.</p>
+<p>Nega kerak: robotning barcha harakatlariga holat shunday beriladi. Yozadigan funksiyangiz 5 va 6-darslarda kerak bo'ladi.</p>
+<p>Shablon fayli: <code>lessons/03-pd-control/assignment.py</code>. Unda ikkita funksiyani to'ldiring.</p>
+<ol>
+<li><code>pd_control(q, dq, q_target, kp, kd, dq_target=0.0)</code> PD-regulyator formulasi bo'yicha moment qaytaradi.</li>
+<li><code>hold_pose(model, data, pose, kp, kd, duration)</code> robotni <code>pose</code> holatiga qo'yadi (<code>{bo'g'im nomi: rad da burchak}</code> lug'ati) va uni <code>duration</code> simulyatsiya soniyasi davomida ushlab turadi. <code>pose</code> da yo'q bo'g'imlar joyida qoladi. Tana mahkamlangan. Bo'g'im nomlarini modeldan oling (1-dars): masalan, <code>left_elbow_joint</code>.</li>
+</ol>
+<p>O'z-o'zini tekshirish uchun misol: <code>pose = {"left_elbow_joint": 1.0, "right_shoulder_pitch_joint": -0.8}</code>, <code>kp = 200</code>, <code>kd = 8</code>, <code>duration = 3</code>.</p>
+<p>Yechimni o'z buyrug'ingiz bilan tekshiring: <code>python tools/grade.py 3 lessons/03-pd-control/assignment.py</code>. Test faqat misolni emas tekshiradi: unda boshqa bo'g'imlar va burchaklar bor, masalan tizza, bel va bilak. Misolga moslab yozilgan yechim o'tmaydi.</p>
+<p>Topshiring: <code>assignment.py</code> faylini va <code>tools/grade.py</code> chiqishini to'liq.</p>
+<p>Baholash mezonlari (topshiriq <a href="../../grading/">baholash</a> bo'yicha 12 ball turadi). <code>tests/lessons/test_lesson03.py</code> testi tekshiradi: burchak bo'yicha aniqlik 0,1 rad, oxirgi tezlik 0,1 rad/s dan kam, simulyatsiya vaqti 3 s.</p>
+<table>
+<thead>
+<tr>
+<th>Nimani tekshiramiz</th>
+<th>To'liq ball</th>
+<th>Qisman ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pd_control</code>: formula, maqsad tezligi, maqsadda nol (<code>test_pd_control_*</code> testlari)</td>
+<td>3: ikkala test o'tadi</td>
+<td>1: faqat «maqsadda nol» testi o'tadi</td>
+</tr>
+<tr>
+<td><code>hold_pose</code> bo'g'imlarni maqsadga keltiradi (<code>test_hold_pose_reaches_target</code> da 3 holat)</td>
+<td>6: har holat uchun 2 dan, burchak aniqlikda va bo'g'im to'xtagan</td>
+<td>Har holat uchun 1: burchak aniqlikda, lekin bo'g'im hali harakatlanyapti</td>
+</tr>
+<tr>
+<td>Qolgan bo'g'imlar turibdi, tana mahkamlangan (<code>test_other_joints_stay_and_base_is_pinned</code>)</td>
+<td>2: o'tadi</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Noma'lum bo'g'im nomi xato bilan xabar qilinadi (<code>test_unknown_joint_is_reported</code>)</td>
+<td>1: o'tadi</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Maslahat: test <code>NotImplementedError</code> bilan yiqilyapti</summary>
+<p>Siz <code>raise NotImplementedError(...)</code> ni o'z kodingiz bilan almashtirmadingiz. <code>pd_control</code> dan boshlang: bu bitta qator.</p>
+</details>
+<details class="note">
+<summary>Maslahat: burchaklar <code>nan</code> bo'ldi yoki robot «portladi»</summary>
+<p><code>kd</code> juda katta yoki moment yuritma chegarasi bo'yicha qirqilmagan. <code>kp = 200</code>, <code>kd = 8</code> oling va momentni <code>hinge_joints</code> dagi chegara bo'yicha <code>numpy.clip</code> funksiyasi bilan qirqing.</p>
+</details>
+<details class="note">
+<summary>Maslahat: burchak maqsadga 0,1 rad va undan ko'proq yetmayapti</summary>
+<p>Siz o'rnatilgan yuritmalarni o'chirishni unutdingiz: <code>hold_pose</code> boshida <code>torque_mode(model)</code> ni chaqiring. Ishorani ham tekshiring: moment <code>kp * (maqsad − burchak)</code> bo'lishi kerak, teskarisi emas.</p>
+</details>
+<h2 id="ozingizni-tekshiring">O'zingizni tekshiring<a class="headerlink" href="#ozingizni-tekshiring" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><code>dq_target = 0</code> bo'lganda <code>kd · (dq_target − dq)</code> qo'shiluvchisi nima qiladi?</p>
+<details class="note">
+<summary>Javob</summary>
+<p>U tezlikka qarshi moment hosil qiladi: bo'g'im qanchalik tez harakatlansa, shunchalik kuchli tormozlanadi. Shuning uchun chayqalish so'nadi.</p>
+</details>
+</li>
+<li>
+<p>Siz <code>kp</code> ni ikki barobar oshirdingiz, <code>kd</code> ni avvalgidek qoldirdingiz. Grafikda eng ehtimol nimani ko'rasiz?</p>
+<details class="note">
+<summary>Javob</summary>
+<p>Bo'g'im maqsadga tezroq keladi, lekin undan kuchliroq o'tib ketadi va uzoqroq chayqaladi: tormozlash nisbatan kamaydi.</p>
+</details>
+</li>
+<li>
+<p>Regulyator yaxshi sozlangan bo'lsa ham, bo'g'im burchagi maqsaddan 0,04 rad pastda to'xtaydi. Sababi nima va xatoni qanday kamaytirish mumkin?</p>
+<details class="note">
+<summary>Javob</summary>
+<p>Og'irlik kuchi bo'g'inni pastga tortadi, regulyator esa uni faqat noldan farqli xatoda momenti bilan muvozanatlaydi. Xatoni kattaroq <code>kp</code> kamaytiradi (barqarorlik uchun <code>kd</code> ni ham oshiring).</p>
+</details>
+</li>
+<li>
+<p>Nega <code>hold_pose</code> kerakli burchaklarni shunchaki <code>data.qpos</code> ga yozmasdan, <code>mujoco.mj_step</code> ni chaqirishi kerak?</p>
+<details class="note">
+<summary>Javob</summary>
+<p><code>qpos</code> ga yozish — boshqaruv emas, teleportatsiya: u momentdan foydalanmaydi va holatga erishish mumkinmi-yo'qmi ko'rsatmaydi. Test simulyatsiya <code>duration</code> soniya o'tganini tekshiradi.</p>
+</details>
+</li>
+<li>
+<p>Nega <code>hold_pose</code> da moment yuritma chegarasi bo'yicha qirqiladi?</p>
+<details class="note">
+<summary>Javob</summary>
+<p>Haqiqiy yuritmaning maksimal momenti bor (G1 yelkasida 25 N·m). Qirqmasak, regulyator temir bera oladigandan ko'proq «va'da qilgan» bo'lardi va grafik haqiqatga to'g'ri kelmaydigan darajada yaxshi chiqardi.</p>
+</details>
+</li>
+</ol>
+<h2 id="xulosa">Xulosa<a class="headerlink" href="#xulosa" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Siz PD-regulyator yozasiz: moment <code>kp · burchak xatosi + kd · tezlik xatosi</code> ga teng.</li>
+<li>Siz <code>kp</code> maqsad tomon tortishini, <code>kd</code> esa chayqalishni so'ndirishini tushuntirasiz va grafikda otilish hamda «yopishqoqlik» ni topasiz.</li>
+<li>Siz koeffitsiyentlarni shunday tanlaysizki, xato 0,05 rad dan kam bo'ladi.</li>
+<li>Siz G1 ni tana mahkamlangan holda holatga qo'yasiz va yechimni avtotekshiruv bilan tekshirasiz.</li>
+<li>Siz og'irlik ta'sirida nega burchak xatosi qolishini bilasiz.</li>
+</ul>
+<p>Hammasi qanday o'tganini <a href="../../feedback/">fikr-mulohaza shakli</a> orqali yozib qoldiring: ayniqsa qayerda tiqilib qolganingiz muhim.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Yuqoriga qaytish
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pastgi qism" >
+        
+          
+          <a href="../02-math/" class="md-footer__link md-footer__link--prev" aria-label="Oldingi sahifa: 2-dars: robot uchun matematika">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Oldingi sahifa
+              </span>
+              <div class="md-ellipsis">
+                2-dars: robot uchun matematika
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04-kinematics/" class="md-footer__link md-footer__link--next" aria-label="Keyingi sahifa: 4-dars: qo&#39;lning to&#39;g&#39;ri va teskari kinematikasi">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Keyingi sahifa
+              </span>
+              <div class="md-ellipsis">
+                4-dars: qo'lning to'g'ri va teskari kinematikasi
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <a class="nu-footer-logo" href="https://newuu.uz" target="_blank" rel="noopener"
+     aria-label="New Uzbekistan University">
+    <img src="../../../assets/newuu-logo-light.svg" alt="New Uzbekistan University">
+  </a>
+  
+    <div class="md-copyright__highlight">
+      CC BY 4.0 · School of Engineering, New Uzbekistan University
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/NewUU-engineering" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.path", "toc.follow", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "content.tooltips", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Buferga nusxalandi", "clipboard.copy": "Buferga nusxalash", "search.result.more.one": "Ushbu sahifada yana 1 ta natija", "search.result.more.other": "Bu sahifada yana # ta natija", "search.result.none": "Mos natijalar yo\u0027q", "search.result.one": "1 ta mos natija", "search.result.other": "# ta mos keladigan natijalar", "search.result.placeholder": "Qidiruvni boshlash uchun kiriting", "search.result.term.missing": "To\u0027ldirilmagan", "select.version": "Versiyani tanlang"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
