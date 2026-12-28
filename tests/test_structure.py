@@ -10,9 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CODE_FILES = [
     "lessons/00-setup/check_env.py",
     "lessons/03-pd-control/assignment.py",
+    "lessons/07-walking/assignment.py",
+    "lessons/06-balance/assignment.py",
+    "lessons/06-balance/practice.ipynb",
+    "lessons/06-balance/practice.en.ipynb",
     "lessons/05-trajectories/assignment.py",
     "lessons/04-kinematics/assignment.py",
     "src/g1course/model.py",
+    "src/g1course/walking.py",
     "tools/grade.py",
 ]
 SITE_PAGES = ["index.md", "course.md", "syllabus.md", "grading.md", "prerequisites.md", "teacher.md"]
