@@ -1,8 +1,15 @@
 # Student feedback
 
 The course is new, and your feedback is the best way to improve it. After each lesson we ask you
-to answer a few short questions: it takes about 3 min. The link to the form is at the end of
+to answer a few short questions: it takes about 3 min. A link to this page is at the end of
 every lesson.
+
+## How to send feedback
+
+Copy the questions of the right questionnaire below and answer them in one of two ways:
+
+- start a new topic in GitHub Discussions of the course repository;
+- email the instructor.
 
 ## After each lesson
 
@@ -13,6 +20,7 @@ every lesson.
 - What was unclear or explained too briefly.
 - What could be cut because it was unnecessary or too easy.
 - How useful the lesson was, from 1 to 5.
+- Do you want to continue the course after this lesson: yes, probably yes, probably no, no.
 
 ## At the end of the course
 

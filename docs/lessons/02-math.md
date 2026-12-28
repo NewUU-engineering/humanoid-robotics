@@ -277,3 +277,5 @@ q = (cos(θ/2), sin(θ/2)·nx, sin(θ/2)·ny, sin(θ/2)·nz)
 
 - [Документация MuJoCo: вычисления, системы координат и кватернионы](https://mujoco.readthedocs.io/en/stable/computation/index.html)
 - [Справочник API MuJoCo: функции `mju_*`](https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html)
+
+Как всё прошло, расскажите в [отзыве о занятии](../feedback.md): особенно важно, где вы застряли.
