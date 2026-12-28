@@ -1,4 +1,4 @@
-# 7-mashg'ulot: tayyor yurish kontrollerini ishga tushirish
+# 7-dars: tayyor yurish kontrollerini ishga tushirish
 
 ## Bu sizga nima uchun kerak
 

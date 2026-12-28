@@ -1,4 +1,4 @@
-# 0-mashg'ulot: MuJoCo'ni o'rnatish va G1'ning birinchi ishga tushirilishi
+# 0-dars: MuJoCo'ni o'rnatish va G1'ning birinchi ishga tushirilishi
 
 ## Bu sizga nima uchun kerak
 
