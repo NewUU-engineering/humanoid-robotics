@@ -12,13 +12,14 @@ assignments and how to update package versions without breaking the course for s
   the course repository or on the site; don't show them to students before grading.
   Clone that repository next to the course and set its path in `SOLUTIONS_DIR`.
 - Autograder tests: `tests/lessons/test_lessonNN.py`, where `NN` is the two-digit lesson number.
-  They exist for lessons 0-5 for now. Lessons 6 and 7 have no autograder in this repository yet:
-  the tasks of those lessons will add them, under the same rule. Shared sample lookup is in
+  They exist for lessons 0-5 for now (for lesson 0 the file is the `check_env.py` report the student submits).
+  Lessons 6 and 7 are not in this repository yet (tasks 8 and 9), so they have no autograder either:
+  those tasks will add them, under the same rule. Shared sample lookup is in
   `tests/lessons/_samples.py`.
 
 How the tests pick a solution: if `STUDENT_SOLUTION` is set, that file is checked; otherwise the sample
-from `SOLUTIONS_DIR`; if neither is set (or the sample file is missing), the sample checks are skipped
-(`pytest.skip`) with a reason. So `./check.sh` and CI pass without the private repository.
+from `SOLUTIONS_DIR`; if neither is set, the sample checks are skipped
+(`pytest.skip`) with a reason. If `SOLUTIONS_DIR` is set but the file is missing, the test fails, so a typo in the path is not mistaken for success. So `./check.sh` and CI pass without the private repository.
 
 To check the samples themselves:
 
