@@ -275,8 +275,6 @@ Javoblari bilan yechim namunasi o'qituvchida turadi va tekshirishdan oldin talab
 - Siz burilishlar tartibi muhimligini va MuJoCo burchaklari radianlarda o'lchanishini bilasiz.
 - Siz o'z formulalaringizni G1 modelida `tools/grade.py` testi bilan tekshirdingiz.
 
-Hammasi qanday o'tganini [fikr-mulohaza shakli](../feedback.md) orqali yozib qoldiring.
-
 ## Qo'shimcha
 
 - [MuJoCo hujjatlari: hisoblashlar, koordinatalar sistemalari va kvaternionlar](https://mujoco.readthedocs.io/en/stable/computation/index.html)

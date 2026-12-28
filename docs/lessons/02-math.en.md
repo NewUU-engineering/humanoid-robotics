@@ -272,8 +272,6 @@ The sample solution with answers is kept by the instructor and is not shown to s
 - You know that the order of rotations matters and that MuJoCo angles are in radians.
 - You checked your formulas on the G1 model with the `tools/grade.py` test.
 
-Tell us how it went in the [feedback form](../feedback.md).
-
 ## Further reading
 
 - [MuJoCo documentation: computation, frames and quaternions](https://mujoco.readthedocs.io/en/stable/computation/index.html)

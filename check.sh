@@ -12,10 +12,8 @@ fi
 .venv/bin/python tools/check_course.py
 # --strict: битые ссылки и страницы вне nav становятся ошибками.
 .venv/bin/python -m mkdocs build --strict --quiet
+# Студент ставит окружение только по requirements.txt: пакет курса должен
+# импортироваться и вне pytest (ноутбуки, python lessons/.../assignment.py).
+(cd / && "$OLDPWD/.venv/bin/python" -c "import g1course, pytest")
 # Тесты репозитория: структура курса, загрузка модели G1, автопроверки на образцах решений.
-if command -v uv >/dev/null 2>&1; then
-    uv pip install -q --python .venv/bin/python pytest
-else
-    .venv/bin/pip install -q pytest
-fi
 .venv/bin/python -m pytest -q
