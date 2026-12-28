@@ -90,7 +90,7 @@ The policy does not need coordinates: it only hears its own joints, the gyroscop
 
 ## Practice
 
-Takes ≈ 60 min. Notebook: `lessons/07-walking/practice.ipynb`. You need the G1 model from lesson 0 and the policy.
+Takes ≈ 60 min. Notebook: `lessons/07-walking/practice.en.ipynb`. You need the G1 model from lesson 0 and the policy.
 
 !!! warning "Run from the repository root and in the `.venv` environment"
 
@@ -110,14 +110,14 @@ Takes ≈ 60 min. Notebook: `lessons/07-walking/practice.ipynb`. You need the G1
    Expected result: a message that the command is too large and the robot will get `(0.6, 0.0, 0.0)`, and a speed of about 0.60 m/s.
 5. Optional: watch the walk in a window: `python lessons/07-walking/walk.py --view`. On macOS run `mjpython` instead of `python`.
    Expected result: a window with G1 walking on the floor. Close the window to finish.
-6. Open the notebook: `jupyter notebook lessons/07-walking/practice.ipynb`. Run cells 1–3 in order (Shift+Enter).
-   Expected result: `SHOW_VIEWER = False`, no window opens, and it prints `Шаг физики, с: 0.002` (physics step, s) and a path end near `[5.04 0.53]`.
-7. Run the "Команда и траектория" (command and trajectory) plot cell.
+6. Open the notebook: `jupyter notebook lessons/07-walking/practice.en.ipynb`. Run cells 1–3 in order (Shift+Enter).
+   Expected result: `SHOW_VIEWER = False`, no window opens, and it prints `Physics step, s: 0.002` and a path end near `[5.04 0.53]`.
+7. Run the "Command and trajectory" plot cell.
    Expected result: a top view with five lines: straight, two arcs in opposite directions, sideways walking and walking backward.
-8. Run the "Насколько точно робот выполняет команду" (how accurately the robot follows the command) cell.
+8. Run the "How exactly the robot follows the command" cell.
    Expected result: a table where commands of 0.2 / 0.4 / 0.6 m/s give 0.25 / 0.44 / 0.63 m/s: the robot walks slightly faster than ordered.
-9. Run the "Маршрут вслепую: квадрат 2 × 2 м" (blind route: a 2 × 2 m square) cell.
-   Expected result: a plot where the robot's path nearly repeats the square, and a line `расстояние до старта, м: 0.04` (distance to the start, m).
+9. Run the "A blind route: a 2 × 2 m square" cell.
+   Expected result: a plot where the robot's path nearly repeats the square, and a line `distance to start, m: 0.04`.
 10. Change `TURN_S` to 2.3, then to 3.0, and run the cell again.
     Expected result: the path leaves the square, and the final distance to the start is about 1.5 m and 1.1 m. A small turning error accumulates from corner to corner, and the robot does not see it. This is why in the assignment you close the feedback loop.
 

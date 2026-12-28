@@ -87,13 +87,13 @@ In this model G1 has 29 hinge joints (an angle in `qpos` and a velocity in `qvel
 
 ## Practice
 
-Takes ≈ 120 min. Notebook: `lessons/03-pd-control/practice.ipynb`. You need the G1 model from lesson 0.
+Takes ≈ 120 min. Notebook: `lessons/03-pd-control/practice.en.ipynb`. You need the G1 model from lesson 0.
 
 !!! warning "Run from the repository root and inside the `.venv` environment"
 
     The notebook and the tests find the model by the path from lesson 0. If `third_party/mujoco_menagerie` is missing, run `python lessons/00-setup/fetch_model.py`.
 
-1. Open the notebook: `jupyter notebook lessons/03-pd-control/practice.ipynb`.
+1. Open the notebook: `jupyter notebook lessons/03-pd-control/practice.en.ipynb`.
    What you should get: the notebook "Lesson 3. PD controller…" opens in the browser.
 2. Run cells 1–3 in order (Shift+Enter): imports, the `pd_control` function, the `simulate` function.
    What you should get: the cells run without errors, `SHOW_VIEWER = False`, no window opens.
@@ -102,7 +102,7 @@ Takes ≈ 120 min. Notebook: `lessons/03-pd-control/practice.ipynb`. You need th
 4. Run the cell with the numbers.
    What you should get: for the "good" controller the overshoot is below 0.02 rad and the time to enter the ±0.05 rad band is about 0.2 s.
 5. In the "Your own coefficients" cell pick `my_kp` and `my_kd` so that the final error is below 0.05 rad and the overshoot is below 0.1 rad.
-   What you should get: a plot without visible swinging and a line `ошибка в конце, рад:` ("final error, rad") with a number below 0.05 in absolute value.
+   What you should get: a plot without visible swinging and a line `final error, rad:` with a number below 0.05 in absolute value.
 6. In the first cell change the joint: `JOINT = "left_shoulder_pitch_joint"`, `TARGET = -1.0`, and rerun cells 1, 3 and 4 (the plots and the numbers).
    What you should get: plots for another joint; the "weak P" curve keeps a noticeable error because of the arm's weight.
 7. Optional: set `SHOW_VIEWER = True` and run the last cell.

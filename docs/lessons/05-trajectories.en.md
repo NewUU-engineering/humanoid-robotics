@@ -86,29 +86,29 @@ animation from such frames.
 
 ## Practice
 
-Takes ≈ 90 min. Notebook: `lessons/05-trajectories/practice.ipynb`. You need the G1 model from lesson 0 and the functions of lesson 3.
+Takes ≈ 90 min. Notebook: `lessons/05-trajectories/practice.en.ipynb`. You need the G1 model from lesson 0 and the functions of lesson 3.
 
 !!! warning "Run from the repository root and in the `.venv` environment"
 
     If `third_party/mujoco_menagerie` is missing, run `python lessons/00-setup/fetch_model.py`.
 
-1. Open the notebook: `jupyter notebook lessons/05-trajectories/practice.ipynb`.
-   What you should get: the notebook "Занятие 5. Резкий переход и плавная траектория" opens in the browser.
+1. Open the notebook: `jupyter notebook lessons/05-trajectories/practice.en.ipynb`.
+   What you should get: the notebook "Lesson 5. A sharp jump and a smooth trajectory" opens in the browser.
 2. Run the first three cells in order (Shift+Enter): imports, target functions and the `run` function.
    What you should get: the cells run without errors, `SHOW_VIEWER = False`, `RECORD_VIDEO = False`, no window opens.
-3. Run the cell "Резко, по прямой и плавно" (abrupt, straight, smooth).
-   What you should get: three plots (angle, velocity, torque) for the right elbow. The "резко" (abrupt) curve goes to 1.2 rad almost
-   vertically, and its torque sits at the 25 N·m limit. The "по прямой" (straight) and "плавно" (smooth) curves are gentle.
+3. Run the cell "Sharp, straight and smooth".
+   What you should get: three plots (angle, velocity, torque) for the right elbow. The "sharp" curve goes to 1.2 rad almost
+   vertically, and its torque sits at the 25 N·m limit. The "straight" and "smooth (smoothstep)" curves are gentle.
 4. Run the cell with the numbers.
-   What you should get: for "резко" the peak velocity is about 18 rad/s and the tracking error is above 1 rad; for the other two
+   What you should get: for "sharp" the peak velocity is about 18 rad/s and the tracking error is above 1 rad; for the other two
    the peak velocity is below 2 rad/s, the peak torque is about 1.5 N·m and the tracking error is below 0.1 rad.
-5. Find on the velocity plot how "по прямой" differs from "плавно" at the start and the end of the transition.
-   What you should get: for "по прямой" the velocity rises at once at the start; for "плавно" it grows from zero and falls to zero at the end.
+5. Find on the velocity plot how "straight" differs from "smooth" at the start and the end of the transition.
+   What you should get: for "straight" the velocity rises at once at the start; for "smooth" it grows from zero and falls to zero at the end.
 6. Run the "wave" cell (section 5).
    What you should get: a plot with three angles of the right arm. The solid curves follow the dashed targets and almost touch them
    at 1, 2 and 3 s.
-7. Run the "Своя последовательность" (your own sequence) cell, then change the angles or `MY_SEGMENT_TIME` and run it again.
-   What you should get: a plot without jerks, and the "наибольший шаг угла между кадрами" (largest angle step between frames) number is below 0.1 rad. Reduce
+7. Run the "Your own sequence" cell, then change the angles or `MY_SEGMENT_TIME` and run it again.
+   What you should get: a plot without jerks, and the "largest angle step between frames" number is below 0.1 rad. Reduce
    `MY_SEGMENT_TIME` to 0.2 s: the tracking error grows and the curve visibly lags behind the poses.
 8. Optional: set `RECORD_VIDEO = True`, rerun the last cell, then open `my_wave.gif`.
    What you should get: a file `my_wave.gif` in the repository root; G1 raises the right arm and waves the forearm.
