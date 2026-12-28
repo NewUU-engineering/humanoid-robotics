@@ -3,8 +3,8 @@
 Запуск: uv run python tools/grade.py 3 путь/к/assignment.py
 
 Соглашение: тест tests/lessons/test_lessonNN.py берёт путь к решению
-из переменной STUDENT_SOLUTION, а без неё проверяет образец из solutions/
-(или из каталога SOLUTIONS_DIR, если образцы лежат в отдельном репозитории).
+из переменной STUDENT_SOLUTION. Без неё тест берёт образец из каталога SOLUTIONS_DIR
+(клон закрытого репозитория с образцами), а если и она не задана, пропускается.
 """
 
 import argparse

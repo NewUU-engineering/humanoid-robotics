@@ -1,6 +1,6 @@
 """Автопроверка занятия 3: PD-регулятор и постановка в позу.
 
-Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец solutions/lesson03/.
+Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец из SOLUTIONS_DIR/lesson03/ (без SOLUTIONS_DIR тесты пропускаются).
 Нужна модель G1 (python lessons/00-setup/fetch_model.py), иначе тесты с моделью пропускаются.
 """
 
@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -30,7 +31,7 @@ CASES = {
 
 
 def load_solution():
-    path = os.environ.get("STUDENT_SOLUTION") or Path(os.environ.get("SOLUTIONS_DIR", ROOT / "solutions")) / "lesson03" / "assignment.py"
+    path = solution_path("lesson03/assignment.py")
     spec = importlib.util.spec_from_file_location("lesson03_solution", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

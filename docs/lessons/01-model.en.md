@@ -138,7 +138,7 @@ What you should get: `passed` at the end (`skipped` means the model is not downl
 
 ## Reference solution
 
-The reference lives with the teacher, in `solutions/lesson01/`: it is not published on the site or given to students.
+The reference lives with the teacher, in the private samples repository, folder `lesson01/`: it is not published on the site or given to students.
 It covers the left leg and answers for the right leg and the left arm. Assignments are checked with
 `tools/grade.py 1`, which compares the table with the reference by default.
 
