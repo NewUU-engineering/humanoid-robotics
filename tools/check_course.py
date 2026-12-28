@@ -92,6 +92,12 @@ def problems(root: Path) -> list[str]:
         for tag in IMG.findall(plain):
             if not ALT.search(tag):
                 found.append(f"{name}: у <img> нет alt: {tag[:60]}")
+    config = root / "mkdocs.yml"
+    if config.exists() and re.search(r"^nav:", config.read_text("utf-8"), re.MULTILINE):
+        found.append("mkdocs.yml: уберите nav, меню строится из файлов и заголовков страниц")
+    for path in pages:
+        if not re.search(r"^# \S", path.read_text("utf-8"), re.MULTILINE):
+            found.append(f"{path.relative_to(root)}: нет заголовка «# », он нужен для меню")
     lessons = docs / "lessons"
     for path in sorted(lessons.glob("*.md")) if lessons.is_dir() else []:
         lesson = str(path.relative_to(root))

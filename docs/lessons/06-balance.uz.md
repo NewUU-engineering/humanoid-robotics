@@ -1,4 +1,4 @@
-# 6-mashg'ulot: massa markazi va muvozanat
+# 6-dars: massa markazi va muvozanat
 
 ## Bu sizga nima uchun kerak
 

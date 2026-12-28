@@ -33,11 +33,12 @@ def test_site_config_exists():
 
 
 @pytest.mark.parametrize("page", SITE_PAGES)
-def test_site_page_is_in_nav(page):
-    assert (ROOT / "docs" / page).is_file(), f"нет docs/{page}"
-    assert f": {page}" in (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), (
-        f"docs/{page} нет в nav в mkdocs.yml"
-    )
+def test_site_page_is_in_the_menu(page):
+    """Меню строится из файлов: страница попадает в него, если она есть и у неё есть заголовок."""
+    path = ROOT / "docs" / page
+    assert path.is_file(), f"нет docs/{page}"
+    first = path.read_text(encoding="utf-8").lstrip().splitlines()[0]
+    assert first.startswith("# "), f"docs/{page}: первая строка должна быть заголовком «# »"
 
 
 def test_default_model_path_points_to_xml(monkeypatch):

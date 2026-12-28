@@ -1,4 +1,4 @@
-# 1-mashg'ulot: robot modeli nimadan iborat
+# 1-dars: robot modeli nimadan iborat
 
 ## Bu sizga nima uchun kerak
 
