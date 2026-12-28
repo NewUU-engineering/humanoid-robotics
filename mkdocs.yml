@@ -144,16 +144,22 @@ plugins:
           name: English
           build: true
           nav_translations:
-            Главная: Home
-            Программа курса: Syllabus
-            Отзывы студентов: Student feedback
+            "Главная": "Home"
+            "Результаты обучения": "Learning outcomes"
+            "Программа курса": "Syllabus"
             "Занятие 0. Установка и первый запуск G1": "Lesson 0. Installation and first G1 launch"
-            "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
-            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
             "Занятие 1. Из чего состоит модель робота": "Lesson 1. What a robot model is made of"
-            Оценивание: Grading
-            Входные требования: Prerequisites
-            Инструкция для преподавателя: Instructor guide
+            "Занятие 2. Математика для робота": "Lesson 2. Math for a robot"
+            "Занятие 3. Управление суставами и PD-регулятор": "Lesson 3. Joint control and the PD controller"
+            "Занятие 4. Прямая и обратная кинематика руки": "Lesson 4. Forward and inverse kinematics of the arm"
+            "Занятие 5. Плавные движения и траектории": "Lesson 5. Smooth motion and trajectories"
+            "Занятие 6. Центр масс и баланс": "Lesson 6. Center of mass and balance"
+            "Занятие 7. Запуск готового контроллера ходьбы": "Lesson 7. Running a ready-made walking controller"
+            "Итоговый проект": "Final project"
+            "Входные требования": "Prerequisites"
+            "Оценивание": "Grading"
+            "Отзывы студентов": "Student feedback"
+            "Инструкция для преподавателя": "Instructor guide"
 
 extra:
   social:
@@ -185,7 +191,12 @@ nav:
   - "Занятие 1. Из чего состоит модель робота": lessons/01-model.md
   - "Занятие 2. Математика для робота": lessons/02-math.md
   - "Занятие 3. Управление суставами и PD-регулятор": lessons/03-pd-control.md
-  - "Отзывы студентов": feedback.md
-  - "Оценивание": grading.md
+  - "Занятие 4. Прямая и обратная кинематика руки": lessons/04-kinematics.md
+  - "Занятие 5. Плавные движения и траектории": lessons/05-trajectories.md
+  - "Занятие 6. Центр масс и баланс": lessons/06-balance.md
+  - "Занятие 7. Запуск готового контроллера ходьбы": lessons/07-walking.md
+  - "Итоговый проект": lessons/08-final-project.md
   - "Входные требования": prerequisites.md
+  - "Оценивание": grading.md
+  - "Отзывы студентов": feedback.md
   - "Инструкция для преподавателя": teacher.md
