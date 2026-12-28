@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "lessons" / "00-setup" / "check_env.py"
@@ -44,6 +45,7 @@ def test_broken_model_reports_mujoco_version(tmp_path):
     assert "Модель не загрузилась (MuJoCo" in result.stdout
 
 
+# Отчёт студента: STUDENT_SOLUTION=путь/к/report.txt (вывод check_env.py), иначе образец.
 def test_real_g1_counts_match_sample_report():
     """Настоящая G1: запускается, если модель скачана fetch_model.py или задана G1_MODEL_PATH."""
     from g1course.model import default_model_path
@@ -53,13 +55,13 @@ def test_real_g1_counts_match_sample_report():
         pytest.skip("G1 не скачана: python lessons/00-setup/fetch_model.py")
     result = run(path)
     assert result.returncode == 0, result.stdout + result.stderr
-    sample = (ROOT / "solutions" / "lesson00" / "report.txt").read_text(encoding="utf-8")
+    sample = solution_path("lesson00/report.txt").read_text(encoding="utf-8")
     for line in sample.splitlines():
         if line.startswith(("MuJoCo:", "NumPy:", "Суставов", "Приводов")):
             assert line in result.stdout
 
 
 def test_sample_report_matches_script_output_format():
-    sample = (ROOT / "solutions" / "lesson00" / "report.txt").read_text(encoding="utf-8")
+    sample = solution_path("lesson00/report.txt").read_text(encoding="utf-8")
     for key in ("Python:", "MuJoCo:", "Суставов (njnt):", "Приводов (nu):", "Окружение готово."):
-        assert key in sample
+        assert key in sample, f"в отчёте нет строки «{key}»: вставьте полный вывод check_env.py"

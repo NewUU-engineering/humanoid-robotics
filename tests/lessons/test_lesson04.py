@@ -1,6 +1,6 @@
 """Автопроверка занятия 4: положение кисти и численная обратная кинематика.
 
-Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец solutions/lesson04/.
+Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец из SOLUTIONS_DIR/lesson04/ (без SOLUTIONS_DIR тесты пропускаются).
 Нужна модель G1 (python lessons/00-setup/fetch_model.py), иначе тесты с моделью пропускаются.
 """
 
@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -41,7 +42,7 @@ CASES = {
 
 
 def load_solution():
-    path = os.environ.get("STUDENT_SOLUTION") or ROOT / "solutions" / "lesson04" / "assignment.py"
+    path = solution_path("lesson04/assignment.py")
     spec = importlib.util.spec_from_file_location("lesson04_solution", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

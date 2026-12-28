@@ -6,15 +6,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from _samples import solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "solutions" / "lesson02" / "assignment.py"
 # Допуск на числа: решения считают в double, ошибки округления ~1e-15; 1e-6 м — запас на запись ответа.
 TOL = 1e-6
 
 
 def load_solution():
-    path = Path(os.environ.get("STUDENT_SOLUTION", SAMPLE))
+    path = solution_path("lesson02/assignment.py")
     spec = importlib.util.spec_from_file_location("student_assignment", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

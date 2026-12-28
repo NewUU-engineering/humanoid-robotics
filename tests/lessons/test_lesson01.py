@@ -1,6 +1,6 @@
 """Автопроверка задания занятия 1: таблица суставов ноги или руки.
 
-Путь к таблице берётся из STUDENT_SOLUTION; без неё проверяется образец solutions/lesson01/table.md.
+Путь к таблице берётся из STUDENT_SOLUTION; без неё проверяется образец SOLUTIONS_DIR/lesson01/table.md (без SOLUTIONS_DIR тесты пропускаются).
 Запуск для студента: uv run python tools/grade.py 1 путь/к/table.md
 """
 
@@ -9,16 +9,16 @@ import re
 from pathlib import Path
 
 import pytest
+from _samples import sample_path, solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "solutions" / "lesson01" / "table.md"
 RANGE_TOL = 0.01  # рад: в таблице два знака после запятой, округление даёт до 0.005
 FORCE_TOL = 0.5  # Н·м: в модели пределы целые
 LIMBS = {"leg": ("hip", "knee", "ankle"), "arm": ("shoulder", "elbow", "wrist")}
 
 
 def table_path() -> Path:
-    return Path(os.environ.get("STUDENT_SOLUTION", SAMPLE))
+    return solution_path("lesson01/table.md")
 
 
 def parse_table(text: str):
@@ -136,7 +136,7 @@ def test_checker_rejects_duplicates_and_mixed_sides(model):
 
 def test_sample_answer_names_narrowest_joint(model):
     """Фраза «самый узкий диапазон … `сустав`» в образце называет сустав, который самый узкий в модели."""
-    text = SAMPLE.read_text(encoding="utf-8")
+    text = sample_path("lesson01/table.md").read_text(encoding="utf-8")
     named = re.findall(r"[Сс]амый узкий диапазон[^`\n]*`([^`]+)`", text)
     expected = [
         min(expected_rows(model, side, limb), key=lambda r: r[2] - r[1])[0]

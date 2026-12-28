@@ -7,9 +7,25 @@ assignments and how to update package versions without breaking the course for s
 
 - Lesson texts: `docs/lessons/` in the course repository, the lessons section on the site.
 - Notebooks and code templates for students: `lessons/`.
-- Sample solutions: `solutions/`. They are not published on the site; don't show them to
-  students before grading.
+- Sample solutions: the separate private repository `NewUU-engineering/humanoid-robotics-solutions`
+  (folders `lesson00`, `lesson01`, ... and write-ups `00-setup.md`, `02-math.md`, ...). They are not in
+  the course repository or on the site; don't show them to students before grading.
+  Clone that repository next to the course and set its path in `SOLUTIONS_DIR`.
 - Autograder tests: `tests/lessons/test_lessonNN.py`, where `NN` is the two-digit lesson number.
+  They exist for lessons 0-5 for now (for lesson 0 the file is the `check_env.py` report the student submits).
+  Lessons 6 and 7 are not in this repository yet (tasks 8 and 9), so they have no autograder either:
+  those tasks will add them, under the same rule. Shared sample lookup is in
+  `tests/lessons/_samples.py`.
+
+How the tests pick a solution: if `STUDENT_SOLUTION` is set, that file is checked; otherwise the sample
+from `SOLUTIONS_DIR`; if neither is set, the sample checks are skipped
+(`pytest.skip`) with a reason. If `SOLUTIONS_DIR` is set but the file is missing, the test fails, so a typo in the path is not mistaken for success. So `./check.sh` and CI pass without the private repository.
+
+To check the samples themselves:
+
+```
+SOLUTIONS_DIR=../humanoid-robotics-solutions ./check.sh
+```
 
 ## How to check assignments
 
