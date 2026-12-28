@@ -160,6 +160,26 @@ plugins:
             "Оценивание": "Grading"
             "Отзывы студентов": "Student feedback"
             "Инструкция для преподавателя": "Instructor guide"
+        - locale: uz
+          name: O'zbekcha
+          build: true
+          nav_translations:
+            "Главная": "Bosh sahifa"
+            "Результаты обучения": "O'quv natijalari"
+            "Программа курса": "Kurs dasturi"
+            "Занятие 0. Установка и первый запуск G1": "0-dars. O'rnatish va G1 ning birinchi ishga tushirilishi"
+            "Занятие 1. Из чего состоит модель робота": "1-dars. Robot modeli nimalardan iborat"
+            "Занятие 2. Математика для робота": "2-dars. Robot uchun matematika"
+            "Занятие 3. Управление суставами и PD-регулятор": "3-dars. Bo'g'imlarni boshqarish va PD-rostlagich"
+            "Занятие 4. Прямая и обратная кинематика руки": "4-dars. Qo'lning to'g'ri va teskari kinematikasi"
+            "Занятие 5. Плавные движения и траектории": "5-dars. Silliq harakatlar va traektoriyalar"
+            "Занятие 6. Центр масс и баланс": "6-dars. Massa markazi va muvozanat"
+            "Занятие 7. Запуск готового контроллера ходьбы": "7-dars. Tayyor yurish kontrollerini ishga tushirish"
+            "Итоговый проект": "Yakuniy loyiha"
+            "Входные требования": "Kirish talablari"
+            "Оценивание": "Baholash"
+            "Отзывы студентов": "Talabalar fikrlari"
+            "Инструкция для преподавателя": "O'qituvchi uchun qo'llanma"
 
 extra:
   social:

@@ -8,6 +8,7 @@ from pathlib import Path
 HEADINGS = {
     "ru": ["Зачем это вам", "Что вы узнаете", "Практика", "Проверь себя", "Итог"],
     "en": ["Why this matters", "What you will learn", "Practice", "Check yourself", "Summary"],
+    "uz": ["Bu sizga nima uchun kerak", "Nimalarni o'rganasiz", "Amaliyot", "O'zingizni tekshiring", "Xulosa"],
 }
 MAX_OUTCOMES = 7
 LESSON = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z]{2})?\.md$")
@@ -78,6 +79,10 @@ def problems(root: Path) -> list[str]:
         if (english or not OTHER_LANGUAGE.search(path.name)) and not pair.exists():
             language = "русской" if english else "английской"
             found.append(f"{name}: нет {language} страницы {pair.name}")
+        if not OTHER_LANGUAGE.search(path.name):
+            uzbek = path.with_name(path.stem + ".uz.md")
+            if not uzbek.exists():
+                found.append(f"{name}: нет узбекской страницы {uzbek.name}")
         for number, line in enumerate(text.splitlines(), 1):
             if marker := MARKER.search(line):
                 found.append(f"{name}:{number}: пометка {marker[0]}, вместо неё задайте вопрос")
@@ -93,8 +98,8 @@ def problems(root: Path) -> list[str]:
         if not LESSON.match(path.name):
             found.append(f"{lesson}: имя урока должно быть NN-slug.md или NN-slug.en.md")
             continue
-        language = "en" if path.name.endswith(".en.md") else "ru"
-        if language == "en" or not OTHER_LANGUAGE.search(path.name):
+        language = path.name.split(".")[-2] if OTHER_LANGUAGE.search(path.name) else "ru"
+        if language in HEADINGS:
             found += lesson_problems(lesson, path.read_text("utf-8"), language)
     return found
 
