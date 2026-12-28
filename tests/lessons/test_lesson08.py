@@ -1,6 +1,6 @@
 """Автопроверка итогового проекта (занятие 8): движение G1 по варианту A, B или C.
 
-Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец solutions/final/assignment.py.
+Путь к решению берётся из STUDENT_SOLUTION, без неё проверяется образец из SOLUTIONS_DIR/final/ (без SOLUTIONS_DIR тесты пропускаются).
 Нужна модель G1 (python lessons/00-setup/fetch_model.py), иначе тесты с моделью пропускаются.
 Видео my_project.gif и отчёт оценивает преподаватель; тут проверяется то, что можно посчитать.
 """
@@ -11,9 +11,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from _samples import sample_path, solution_path
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "solutions" / "final" / "assignment.py"
+SAMPLE = "final/assignment.py"  # в SOLUTIONS_DIR
 
 KP, KD = 200.0, 8.0  # при них образец устойчив на всех суставах G1 (как в занятии 5)
 # Допуски выбраны по прогону образца (G1 из Menagerie на закреплённом коммите) и дают запас.
@@ -66,7 +67,7 @@ def load_module(path, name):
 
 
 def load_solution():
-    return load_module(os.environ.get("STUDENT_SOLUTION") or SAMPLE, "final_solution")
+    return load_module(solution_path(SAMPLE), "final_solution")
 
 
 @pytest.fixture(scope="module")
@@ -202,7 +203,7 @@ def test_unknown_joint_is_reported(solution):
 @pytest.mark.parametrize("variant, waypoints", [("B", REFERENCE_B), ("C", REFERENCE_C)])
 def test_variant_checks_accept_reference(variant, waypoints):
     """Проверки вариантов B и C не должны быть строже реальных движений: гоняем их на образцовой функции."""
-    sample = load_module(SAMPLE, "final_sample")
+    sample = load_module(sample_path(SAMPLE), "final_sample")
     model, data = load_g1()
     times, qpos = run(sample, model, data, waypoints, 1.0)
     VARIANT_CHECKS[variant](model, data, times, qpos)
@@ -210,7 +211,7 @@ def test_variant_checks_accept_reference(variant, waypoints):
 
 def test_variant_checks_reject_empty_motion():
     """Неподвижный робот не проходит ни один вариант."""
-    sample = load_module(SAMPLE, "final_sample_idle")
+    sample = load_module(sample_path(SAMPLE), "final_sample_idle")
     model, data = load_g1()
     still = [{"right_elbow_joint": 0.0, "left_knee_joint": 0.0}] * 4
     times, qpos = run(sample, model, data, still, 1.0)
