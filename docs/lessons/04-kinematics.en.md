@@ -98,23 +98,23 @@ that the code finished.
 
 ## Practice
 
-Takes ≈ 100 min. Notebook: `lessons/04-kinematics/practice.ipynb`. You need the G1 model from lesson 0.
+Takes ≈ 100 min. Notebook: `lessons/04-kinematics/practice.en.ipynb`. You need the G1 model from lesson 0.
 
 !!! warning "Run from the repository root and inside the `.venv` environment"
 
     The notebook and the tests take the model from the path set in lesson 0. If `third_party/mujoco_menagerie` is missing, run `python lessons/00-setup/fetch_model.py`.
 
-1. Open the notebook: `jupyter notebook lessons/04-kinematics/practice.ipynb`.
-   What you should get: the notebook "Занятие 4…" opens in the browser.
+1. Open the notebook: `jupyter notebook lessons/04-kinematics/practice.en.ipynb`.
+   What you should get: the notebook "Lesson 4…" opens in the browser.
 2. Run the first two cells (Shift+Enter): imports and the `hand_by_hand` function.
-   What you should get: `суставов в руке: 7 | звено-кисть: left_wrist_yaw_link` is printed, no window opens (`SHOW_VIEWER = False`).
-3. Run the "Сравнение с MuJoCo" cell.
-   What you should get: a table of five poses; in each, "вручную" and "MuJoCo" match, the difference is below 10⁻¹⁰ m, and the "наибольшее расхождение" line shows the same number.
+   What you should get: `arm joints: 7 | hand link: left_wrist_yaw_link` is printed, no window opens (`SHOW_VIEWER = False`).
+3. Run the "Comparing with MuJoCo" cell.
+   What you should get: a table of five poses; in each, "by hand" and "MuJoCo" match, the difference is below 10⁻¹⁰ m, and the "largest difference" line shows the same number.
 4. Run the Jacobian cell.
    What you should get: for four joints, the Jacobian column from MuJoCo matches the numerical estimate (for the elbow, `[-0.01 0. -0.184]`).
 5. Run the inverse kinematics and plot cells.
-   What you should get: `итераций: 4`, final distance about 0.004 m (below the 0.005 m tolerance), a falling curve below the dashed tolerance line.
-6. Run the "Свои точки" cell, then add the point `[0.3, 0.1, 1.0]` to the list and run it again.
+   What you should get: `iterations: 4`, final distance about 0.004 m (below the 0.005 m tolerance), a falling curve below the dashed tolerance line.
+6. Run the "Your own points" cell, then add the point `[0.3, 0.1, 1.0]` to the list and run it again.
    What you should get: for the first two points the final distance is below 0.005 m; for `[1.0, 0.2, 1.05]` there are 500 iterations and a distance of about 0.63 m: the point is unreachable. For your own point, decide yourself whether it was reached and from which number you can tell.
 7. Optional: set `SHOW_VIEWER = True` and run the last cell.
    What you should get: a window with G1, the left arm reaching for the point. On macOS run through `mjpython` instead of `python`.

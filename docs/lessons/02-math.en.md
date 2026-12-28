@@ -140,21 +140,21 @@ angle, `mju_mulQuat` multiplies quaternions, `mju_negQuat` gives the inverse rot
     `python lessons/00-setup/fetch_model.py` (lesson 0). The model comes from MuJoCo Menagerie at commit
     `0b8773ab17a2472e819ac366cd9f73d4df352435`.
 
-Takes ≈ 60 min. Open the notebook `lessons/02-math/practice.ipynb` (`jupyter lab` or `jupyter notebook` from the repository
+Takes ≈ 60 min. Open the notebook `lessons/02-math/practice.en.ipynb` (`jupyter lab` or `jupyter notebook` from the repository
 root). Run the cells from top to bottom; the whole notebook runs in a few seconds on a laptop without a graphics card.
 
 1. Run the first cell: it loads G1 and puts it in the "standing" pose.
-   What you should get: the line `Звеньев в модели: 31` (the notebook prints in Russian: "31 bodies in the model").
+   What you should get: the line `Links in the model: 31`.
 2. Run section 1 and read `xpos` and `xquat` of `pelvis`, the left elbow and the left hand.
    What you should get: for `pelvis`, `xpos=[0. 0. 0.79]` and `xquat=[1. 0. 0. 0.]`, so the pelvis is at `(0, 0, 0.79)` m and
    not rotated. For `left_wrist_yaw_link` the position is close to `[-0.017 0.2218 0.7209]`.
 3. Run section 2: the `xmat` matrix and the hand axes.
    What you should get: three axis vectors and an identity matrix in `R @ R.T`, so the hand axes are perpendicular and have length 1.
 4. Run section 3: the point `(0.1, 0, 0)` in the hand frame is converted to the world frame in three ways.
-   What you should get: `совпадают: True` ("match: True"), and a world point close to `[-0.0078 0.2419 0.6234]`.
+   What you should get: `equal: True`, and a world point close to `[-0.0078 0.2419 0.6234]`.
 5. Run section 4: the reverse conversion and the hand position in the pelvis frame.
-   What you should get: `вернулись в систему кисти: [0.1 0. 0.]` ("back in the hand frame") and
-   `начало кисти в системе таза: [-0.017 0.2218 -0.0691]` ("hand origin in the pelvis frame"): the hand is 22 cm to the left and 7 cm below the pelvis.
+   What you should get: `back in the wrist frame: [0.1 0. 0.]` and
+   `wrist origin in the pelvis frame: [-0.017 0.2218 -0.0691]`: the hand is 22 cm to the left and 7 cm below the pelvis.
 6. Run section 5: the left elbow bends by 0, 0.5 and 1 rad.
    What you should get: three lines where the hand's `xpos` and `xquat` differ. Write down how the hand's height `z` changed (it falls from ≈ 0.86 to ≈ 0.73 m).
 7. Run section 6: the hand's quaternion is split into angle and axis.

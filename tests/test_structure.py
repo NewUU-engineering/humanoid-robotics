@@ -48,3 +48,19 @@ def test_default_model_path_points_to_xml(monkeypatch):
     path = default_model_path()
     assert path.suffix == ".xml"
     assert "unitree_g1" in path.parts
+
+
+RU_NOTEBOOKS = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "lessons").glob("*/practice.ipynb"))
+
+
+@pytest.mark.parametrize("notebook", RU_NOTEBOOKS)
+def test_notebook_has_english_version(notebook):
+    """Английский текст занятия ссылается на practice.en.ipynb: он должен быть и быть на английском."""
+    import json
+    import re
+
+    english = ROOT / notebook.replace("practice.ipynb", "practice.en.ipynb")
+    assert english.is_file(), f"нет английского ноутбука {english.relative_to(ROOT)}"
+    cells = json.loads(english.read_text(encoding="utf-8"))["cells"]
+    russian = [line for cell in cells for line in "".join(cell["source"]).splitlines() if re.search("[А-Яа-яЁё]", line)]
+    assert not russian, f"в {english.name} остался русский текст: {russian[:3]}"

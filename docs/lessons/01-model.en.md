@@ -96,21 +96,21 @@ Takes ≈ 50 min. Run all commands from the repository root with the `.venv` env
    What you should get: `-0.087267 2.8798`.
 3. In the `<actuator>` block find the line with `left_knee_joint` and write down `forcerange`.
    What you should get: `-139 139`.
-4. Start Jupyter: `python -m jupyter notebook lessons/01-model/practice.ipynb`. Leave the cell with
+4. Start Jupyter: `python -m jupyter notebook lessons/01-model/practice.en.ipynb`. Leave the cell with
    `SHOW_VIEWER = False` as it is.
    What you should get: the notebook is open and the first cell holds the imports.
-5. Run the cells up to the section "1. Тела" in order (Shift+Enter).
-   What you should get: `Тел (nbody): 31`, `Суставов (njnt): 30`, `Приводов (nu): 29`, `nq: 36`, `nv: 35`.
-6. Run section "2. Суставы". Find the left knee row in the table and compare it with step 2.
+5. Run the cells up to the section "1. Bodies" in order (Shift+Enter).
+   What you should get: `Bodies (nbody): 31`, `Joints (njnt): 30`, `Actuators (nu): 29`, `nq: 36`, `nv: 35`.
+6. Run section "2. Joints and angle ranges". Find the left knee row in the table and compare it with step 2.
    What you should get: the knee range `-0.087 … 2.880` rad, which is `-5.0 … 165.0` degrees. For
-   `floating_base_joint` the range column shows "без предела" (no limit).
-7. Run sections "3. Приводы" and "4. Какой сустав двигает какой привод".
-   What you should get: every actuator has `kp` of 500, the knee torque is ±139 N·m, and the list "Суставы без привода"
-   holds one name: `floating_base_joint`. Actuator types: `{'позиция'}` (position).
-8. Run section "5. Таблица суставов по префиксу" and replace the prefix `"left_hip"` with `"left_ankle"`.
+   `floating_base_joint` the range column shows "no limit".
+7. Run sections "3. Actuators" and "4. Which actuator moves which joint".
+   What you should get: every actuator has `kp` of 500, the knee torque is ±139 N·m, and the list "Joints without an actuator"
+   holds one name: `floating_base_joint`. Actuator types: `{'position'}`.
+8. Run section "5. Joint table by prefix" and replace the prefix `"left_hip"` with `"left_ankle"`.
    What you should get: two rows, `left_ankle_pitch_joint` with range `-0.87 … 0.52` and `left_ankle_roll_joint`
    with range `-0.26 … 0.26`. The notebook does not build a table for a whole limb: that is the assignment.
-9. Run section "6. Поза по умолчанию".
+9. Run section "6. Default pose".
    What you should get: the left knee angle is `0.0` and lies within the range. No viewer window opens.
 
 The notebook's printed labels are in Russian; the numbers are what matters.
